@@ -1,0 +1,829 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Estado · Agentes de ATC</title><style>
+*{box-sizing:border-box}
+:root{color-scheme:light;
+ /* El panel es claro; la barra lateral se queda oscura y redefine estas
+    mismas variables para los suyos. Asi no hay dos juegos de clases. */
+ --fondo:#f4f3f7;
+ --tinta:#1e2230;--suave:#646b7d;--linea:rgba(30,34,48,.12);
+ --tarjeta:#ffffff;--hueco:#edebf3;
+ --acento:#7c3aed;--acento2:#5b21b6;
+ --ok:#1d7a4c;--mal:#b4232b;--duda:#8a5a08;--gris:#6b7280;
+ --sombra:0 1px 2px rgba(20,16,40,.05),0 8px 24px rgba(20,16,40,.07)}
+html{-webkit-font-smoothing:antialiased}
+body{margin:0;min-height:100vh;display:flex;color:var(--tinta);
+ background:var(--fondo);
+ font:15px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+
+/* ---- barra lateral ----------------------------------------------------
+   Una pastilla flotante, no una columna pegada al borde (Cesar,
+   09/12/2026, sobre una referencia que trajo). Tres cosas la definen, y
+   las tres estan para lo mismo: que se sepa donde estas sin leer.
+   - El DEGRADADO: el color arriba, negro abajo. El color se queda donde
+     esta el logo, que es lo unico de la barra que es la marca; mas
+     abajo estorbaria a lo que hay que leer.
+   - Cada entrada es una pastilla con el icono en un CIRCULO delante. El
+     circulo es lo que deja reconocer una entrada sin leer su nombre, y
+     es lo unico que queda cuando la barra se pliega.
+   - La activa va en BLANCO y se sale por la derecha, hacia el
+     contenido. Antes era un morado sobre un morado: dos morados
+     compitiendo, y el activo no ganaba del todo.
+   Los colores son los de siempre. Lo unico nuevo es como se reparten.
+   La tipografia tambien: `Segoe UI Variable Display` es el corte ancho
+   de la misma familia que ya usa todo, el que Windows reserva para
+   titulos. NO se trae una fuente de fuera: la ventana se abre en un PC
+   sin red, y una fuente que no carga deja el menu en Times. */
+aside{width:250px;flex:0 0 250px;position:sticky;top:0;z-index:20;
+ height:calc(100vh - 24px);margin:12px 0 12px 12px;
+ display:flex;flex-direction:column;padding:18px 0 14px;border-radius:30px;
+ font-family:"Segoe UI Variable Display","Segoe UI Variable Text","Segoe UI",
+  system-ui,sans-serif;
+ letter-spacing:-.006em;
+ background:
+  radial-gradient(135% 40% at 50% -8%,rgba(176,124,255,.72) 0%,
+   rgba(176,124,255,0) 68%),
+  linear-gradient(180deg,#452b84 0%,#33206a 17%,#241a4c 37%,#161030 60%,
+   #0a0717 84%,#050309 100%);
+ box-shadow:0 20px 50px rgba(10,7,20,.42),inset 0 1px 0 rgba(255,255,255,.1);
+ color:var(--tinta);
+ --tinta:#f2eefa;--suave:#b5abd0;--linea:rgba(255,255,255,.13);
+ --hueco:rgba(255,255,255,.05);--acento:#a36bff;--acento2:#6b35cc;
+ --ok:#5fd39b;--gris:#978ead;
+ transition:width .18s ease,flex-basis .18s ease}
+
+/* El logo en su circulo, el nombre, y el boton de plegar al final. */
+aside .marca{display:flex;align-items:center;gap:11px;padding:0 14px 18px}
+aside .marca .sello{width:38px;height:38px;border-radius:50%;flex:0 0 38px;
+ display:flex;align-items:center;justify-content:center;
+ background:rgba(255,255,255,.14);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.24),
+  0 6px 18px rgba(163,107,255,.28)}
+aside .marca .sello svg{width:21px;height:auto;display:block}
+aside .marca .nombre{font-size:.68rem;font-weight:650;letter-spacing:.15em;
+ text-transform:uppercase;color:var(--suave);line-height:1.35}
+/* Vive en el PIE, al lado de Shokunin (Cesar, 09/12/2026). Arriba,
+   pegado al logo, parecia parte de la marca; abajo queda con lo que no
+   es navegacion, que es lo que es. */
+aside footer .plegar{margin-left:auto;width:30px;height:30px;flex:0 0 30px;
+ padding:0;border-radius:9px;display:flex;align-items:center;
+ justify-content:center;color:var(--tinta);background:rgba(255,255,255,.1);
+ transition:background .14s,color .14s}
+aside footer .plegar:hover{background:rgba(255,255,255,.2);color:var(--tinta)}
+aside footer .plegar svg{width:17px;height:17px;display:block;
+ flex:0 0 17px}
+
+aside nav{display:grid;gap:3px;padding:0 10px}
+aside .grupo{padding:15px 18px 6px;font-size:.62rem;letter-spacing:.15em;
+ text-transform:uppercase;color:var(--suave);opacity:.6;font-weight:600}
+aside a{position:relative;display:flex;align-items:center;gap:12px;
+ padding:8px 16px 8px 14px;border-radius:999px;font-size:.93rem;
+ font-weight:400;color:var(--tinta);transition:background .14s,color .14s}
+/* El icono va suelto, sin circulo detras. El `span` se queda para que
+   todos los nombres empiecen en la misma vertical: sin el, un icono
+   mas estrecho desplaza su texto y la columna deja de ser columna. */
+aside a .ico{width:20px;height:20px;flex:0 0 20px;display:flex;
+ align-items:center;justify-content:center;opacity:.78;
+ transition:opacity .14s}
+aside a svg{width:18px;height:18px;display:block}
+aside a .txt{min-width:0;overflow:hidden;text-overflow:ellipsis;
+ white-space:nowrap}
+aside a:hover{background:rgba(255,255,255,.07)}
+aside a:hover .ico{opacity:1}
+/* La activa no es una pastilla puesta ENCIMA de la barra: es el fondo
+   de la pagina que se mete (Cesar, 09/12/2026). De ahi las tres cosas
+   que la definen y que no son de adorno:
+   - llega al borde derecho de la barra, que es donde empieza el
+     contenido, y por eso no se redondea por ese lado;
+   - lleva el color del fondo de la pagina, no blanco;
+   - no lleva sombra. Una sombra diria "esto esta por encima", y lo que
+     tiene que decir es "esto es la misma superficie de al lado". */
+aside a.activo{background:var(--fondo);color:#1b1433;font-weight:450;
+ margin-right:-10px;padding-right:20px;
+ border-radius:999px 0 0 999px;box-shadow:none}
+aside a.activo .ico{opacity:1;color:var(--acento2)}
+/* Los dos agentes cuelgan de su grupo: un escalon, sin la raya de
+   antes, que peleaba con la pastilla redonda. */
+aside a.hijo{margin-left:12px}
+
+/* ---- la barra plegada ----
+   Se queda el circulo y se va todo lo demas. El nombre no se recorta:
+   o cabe entero o no esta, y para eso cada enlace lleva su `title`. */
+aside.corto{width:76px;flex:0 0 76px}
+aside.corto .marca{flex-direction:column;gap:10px;padding:0 0 14px}
+aside.corto .marca .nombre{display:none}
+
+aside.corto nav{padding:0 10px;justify-items:center}
+aside.corto a{padding:8px 5px;gap:0}
+aside.corto a .txt{display:none}
+/* Plegada pasa lo mismo que abierta: el fondo de la pagina entra por
+   la derecha. Por eso los enlaces se estiran, aunque solo lleven el
+   icono: si no, el que entra no llegaria al borde. */
+aside.corto nav{justify-items:stretch}
+aside.corto a{justify-content:center}
+aside.corto a.activo{margin-right:-10px;padding:8px 15px 8px 5px;
+ background:var(--fondo);border-radius:999px 0 0 999px}
+aside.corto a.activo .ico{color:var(--acento2)}
+aside.corto a.hijo{margin-left:0}
+/* Plegada el pie NO se va: dentro esta la unica forma de volver. Lo
+   que se va es el nombre de quien lo hizo. */
+aside.corto footer{justify-content:center;padding:14px 8px 0}
+aside.corto footer .nombre{display:none}
+aside.corto footer .plegar{margin-left:0;background:rgba(255,255,255,.14);
+ color:var(--tinta)}
+/* El titulo del grupo no cabe, pero la separacion si hace falta: sin
+   ella los tres agentes se mezclan con el resto. */
+aside.corto .grupo{font-size:0;padding:13px 0 7px}
+aside.corto .grupo::after{content:"";display:block;width:24px;height:1px;
+ margin:0 auto;background:var(--linea)}
+
+/* El pie de la barra: pegado abajo, pase lo que pase encima. */
+footer{margin-top:auto;padding:14px 14px 0;font-size:.72rem;
+ color:var(--suave);border-top:1px solid var(--linea);
+ display:flex;align-items:center;gap:10px}
+
+.grande{font-size:2.6rem;font-weight:700;line-height:1;letter-spacing:-.02em}
+/* El codigo de empresa manda el ancho de su columna; lo demas lo pone
+   el estilo comun de las tablas. */
+table.empresas td.cod{width:5.5em;color:var(--suave);
+ font-variant-numeric:tabular-nums}
+
+/* ---- barra de arriba ---- */
+.barra{display:flex;align-items:center;justify-content:space-between;gap:16px;
+ padding:16px 28px;border-bottom:1px solid var(--linea);
+ /* Opaca de verdad: pegada arriba, lo que pase por debajo no puede
+    leerse a traves de ella. */
+ background:rgba(244,243,247,.88);backdrop-filter:blur(10px);
+ position:sticky;top:0;z-index:5;flex-wrap:wrap}
+.barra h1{margin:0;font-size:1.12rem;font-weight:650;letter-spacing:-.01em}
+.barra .donde{display:block;color:var(--suave);font-size:.82rem;margin-top:2px}
+
+.modo{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;
+ padding:6px 15px;border-radius:999px;font-size:.75rem;color:var(--suave);
+ border:1px solid var(--linea);background:var(--hueco)}
+.modo.real{color:var(--mal);border-color:rgba(180,35,43,.4);
+ background:rgba(180,35,43,.08);font-weight:700}
+
+/* ---- contenido ---- */
+.contenido{padding:26px 28px 72px}
+.ancho{max-width:960px;margin:0 auto;display:grid;gap:18px}
+h2{margin:0;font-size:.98rem;font-weight:650}
+.sub{color:var(--suave);font-size:.88rem}
+
+.tarjeta{background:var(--tarjeta);border:1px solid var(--linea);border-radius:16px;
+ box-shadow:var(--sombra);overflow:hidden}
+.tarjeta .cab{padding:14px 18px;border-bottom:1px solid var(--linea);
+ display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.tarjeta .cuerpo{padding:16px 18px}
+/* ---- las tablas ----------------------------------------------------
+   El aspecto vive en `marca.TABLA` y se pega al final de este estilo:
+   lo comparten la ventana, el panel que se manda por correo y el
+   informe del dia (Cesar, 09/12/2026). Hasta hoy cada uno tenia el
+   suyo, que es como el panel acabo pareciendo otro producto contando
+   lo mismo del mismo libro.
+   Cada tabla lleva dos clases: `tabla` es el aspecto, la segunda
+   es lo suyo. Aqui abajo solo esta lo segundo. */
+table.tareas tr.futura{opacity:.55}
+/* El numero de la tarea va en sello porque es lo que se busca al mirar
+   esta tabla: es lo que se escribe en la columna GRUPOS del Excel. En
+   la tabla de A3 esa misma clase lleva el codigo de empresa y se queda
+   en texto: 469 sellos no senalan nada. */
+table.tareas td.num{font-weight:700;color:var(--acento);padding-right:10px}
+/* Los anchos van en el th y no en el td: con `table-layout:fixed` el
+   navegador los coge de la PRIMERA fila, que es la de la cabecera, y
+   un ancho puesto en una celda de tbody no lo mira nadie. Sin esto las
+   seis columnas salen iguales y "Tarea" se parte en cuatro lineas. */
+.tareas-reg th:nth-child(1){width:6%}
+.tareas-reg th:nth-child(2){width:23%}
+.tareas-reg th:nth-child(3){width:18%}
+.tareas-reg th:nth-child(4){width:18%}
+.tareas-reg th:nth-child(5){width:12%}
+.tareas-reg th:nth-child(6){width:23%}
+/* La tabla unica trae trece columnas y no caben a lo ancho de la pagina.
+   Tres cosas, y las tres salieron de mirarla:
+   - `width:max-content` y NO un min-width: con un ancho fijo las columnas
+     se reparten ese hueco y el texto de cada celda se sale encima de la
+     de al lado. Asi cada columna mide lo que mide su contenido.
+   - alto propio: con 134 filas la barra horizontal acababa al final de la
+     pagina, y para ver la derecha de un cliente de en medio habia que
+     bajar del todo, arrastrar y volver a subir.
+   - cabecera pegada: trece columnas sin cabecera a la vista no se leen. */
+/* Sin relleno arriba. `.cuerpo` trae 16px de padding y, en una caja con
+   scroll, el contenido PASA POR ESA BANDA antes de llegar a la cabecera
+   pegada: se veia una fila entera por encima del th. El hueco de los
+   lados lo ponen ahora las celdas. */
+.tarjeta .cuerpo.ancha{overflow:auto;max-height:72vh;padding:0}
+.ancha table.tareas td:first-child,
+.ancha table.tareas th:first-child{padding-left:18px}
+.ancha table.tareas tr>:last-child{padding-right:18px}
+/* `border-collapse:collapse` y una cabecera pegada no se llevan: con los
+   bordes en la tabla y no en la celda, la fila que sube se pinta POR
+   ENCIMA del th y se ven las dos a la vez. Por eso aqui los bordes van
+   separados y cada th se pinta su propio fondo y su propia raya. */
+.ancha table.tareas{width:max-content;min-width:100%;
+ border-collapse:separate;border-spacing:0}
+.ancha table.tareas td,.ancha table.tareas th{white-space:nowrap;
+ overflow-wrap:normal;padding-right:22px;
+ border-bottom:1px solid rgba(30,34,48,.055)}
+/* Cabecera mas pequena que en las otras dos, y no por capricho: son
+   trece columnas, y cada punto de mas en el th es scroll horizontal. */
+.ancha table.tareas th{font-size:.78rem;padding-bottom:12px;
+ border-bottom:1px solid rgba(30,34,48,.09)}
+.ancha table.tareas thead th{position:sticky;top:0;z-index:2;
+ background:var(--tarjeta)}
+.ancha table.tareas td.cuenta{text-align:right;padding-right:26px}
+/* Aqui el sello no entra: con 469 filas, el codigo se queda en texto. */
+.ancha table.tareas td.num{width:auto;padding-right:22px}
+.busca{display:flex;gap:8px;align-items:center}
+.busca input{padding:7px 11px;border:1px solid var(--linea);border-radius:9px;
+ background:#fff;color:var(--tinta);font:inherit;font-size:.86rem;min-width:230px}
+.busca a{color:var(--suave);font-size:.84rem;text-decoration:none}
+table.tareas td.cuenta{white-space:nowrap}
+.apagado{color:var(--gris);font-weight:400}
+.tarjeta .cab .apagado{font-size:.78rem}
+
+/* ---- contabilidad: lo que ha llegado hoy ---- */
+/* Lo de aqui es SOLO lo suyo: el aspecto comun esta arriba, en el
+   bloque de las tablas. Lo que no tiene ninguna otra son los anchos de
+   columna, la luz y la fila del remitente. */
+table.entrantes th:nth-child(1){width:37%}
+table.entrantes th:nth-child(2){width:6%}
+table.entrantes th:nth-child(3){width:17%}
+table.entrantes th:nth-child(4){width:11%}
+table.entrantes th:nth-child(5){width:12%}
+table.entrantes th:nth-child(6){width:17%}
+table.entrantes th.importe,table.entrantes td.importe{text-align:right;
+ font-variant-numeric:tabular-nums;white-space:nowrap}
+/* La fecha no parte; el numero de factura SI. `ES4126IN00000516` mide
+   mas que su columna, y con nowrap se salia encima de la fecha de al
+   lado: se leia `ES4126IN000005166/10/2026`. Una columna que invade a
+   la vecina es peor que una que parte en dos lineas. */
+table.entrantes td.fecha{white-space:nowrap;color:var(--suave)}
+
+table.entrantes td.doc{padding-left:2px}
+/* De quien viene el correo va como FILA de la tabla y no como tarjeta
+   aparte: asi las columnas siguen alineadas de un correo al siguiente,
+   que es justo para lo que esta la tabla. */
+table.entrantes tr.correo td{background:var(--hueco);
+ padding:10px 14px 10px 12px;border-bottom:1px solid rgba(30,34,48,.07)}
+/* La banda del remitente no se realza: no es una fila de datos, y el
+   estilo comun realza todas las de tbody. */
+table.entrantes tbody tr.correo:hover td{background:var(--hueco)}
+table.entrantes .deQuien{display:flex;gap:10px;align-items:baseline;
+ flex-wrap:wrap;font-size:.86rem}
+table.entrantes .deQuien b{font-weight:650}
+table.entrantes .deQuien span{color:var(--suave);font-size:.82rem}
+table.entrantes .deQuien .hora{margin-left:auto;font-variant-numeric:tabular-nums}
+table.entrantes tr.envoltorio td{color:var(--suave)}
+/* El hueco de un campo que no se pudo leer. Lleva el motivo medido en
+   el `title`: pasar el raton cuesta menos que abrir el PDF. */
+.falta{color:var(--mal);font-size:.72rem;font-weight:700;text-transform:uppercase;
+ letter-spacing:.05em;border-bottom:1px dotted rgba(180,35,43,.45);cursor:help}
+.pie{margin-top:16px;padding-top:13px;border-top:1px solid rgba(30,34,48,.08);
+ color:var(--suave);font-size:.83rem}
+/* El recuento, en pastilla pegada al titulo. Antes iba en la misma linea
+   gris que la hora del ultimo repaso y se perdia entre lo demas. */
+.recuento{display:inline-block;padding:3px 11px;border-radius:999px;
+ font-size:.78rem;font-weight:700;color:var(--acento2);
+ background:rgba(124,58,237,.1);margin-left:9px;vertical-align:1px}
+.rejilla{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+main{flex:1;min-width:0;display:flex;flex-direction:column}
+@media(max-width:860px){
+ body{display:block}
+ /* En estrecho la barra se tumba: deja de ser una columna y pasa a ser
+    una cinta arriba. Plegarla no significa nada asi, de modo que
+    `corto` tampoco hace nada aqui. */
+ aside,aside.corto{width:auto;flex:none;height:auto;position:static;
+  margin:0;border-radius:0;flex-direction:row;flex-wrap:wrap;
+  align-items:center;padding:10px;box-shadow:none}
+ aside .marca{flex-direction:row;padding:0 12px 0 2px;gap:9px}
+ aside .marca .nombre{display:none}
+ aside nav{display:flex;flex-wrap:wrap;gap:4px;padding:0}
+ aside .grupo,aside footer{display:none}
+ aside a,aside.corto a{padding:4px 14px 4px 4px;gap:9px}
+ aside a .txt,aside.corto a .txt{display:block}
+ aside a.hijo,aside.corto a.hijo{margin-left:0}
+ /* Tumbada no hay contenido a la derecha en el que meterse, asi que
+    la activa vuelve a ser una pastilla entera. El color sigue siendo
+    el del fondo de la pagina: lo que cambia es la forma, no la idea. */
+ aside a.activo,aside.corto a.activo{margin-right:0;padding:6px 16px;
+  background:var(--fondo);color:#1b1433;border-radius:999px}
+ aside a.activo .ico,aside.corto a.activo .ico{color:var(--acento2)}
+ .rejilla{grid-template-columns:1fr}
+ .cifras{grid-template-columns:1fr 1fr}
+ .contenido{padding:20px 14px 48px}
+ .barra{padding:12px 16px}}
+
+.cifras{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.cifra{background:var(--tarjeta);border:1px solid var(--linea);border-radius:14px;
+ padding:14px 16px;box-shadow:var(--sombra)}
+.cifra b{display:block;font-size:1.85rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.cifra span{font-size:.74rem;color:var(--suave);text-transform:uppercase;letter-spacing:.05em}
+.cifra.ok b{color:var(--ok)}.cifra.mal b{color:var(--mal)}.cifra.duda b{color:var(--duda)}
+
+.pastilla{font-size:.67rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+ padding:3px 9px;border-radius:999px;white-space:nowrap}
+.pastilla.ok{color:var(--ok);background:rgba(29,122,76,.11)}
+.pastilla.gris{color:var(--gris);background:rgba(107,114,128,.12)}
+.pastilla.mal{color:var(--mal);background:rgba(180,35,43,.1)}
+.pastilla.duda{color:var(--duda);background:rgba(138,90,8,.11)}
+
+.linea{display:flex;gap:14px;justify-content:space-between;align-items:center;
+ padding:12px 18px;border-top:1px solid var(--linea);flex-wrap:wrap}
+.linea .txt{min-width:230px;flex:1}
+.linea .txt b{font-weight:600}
+.linea .txt small{display:block;color:var(--suave);font-size:.85rem;margin-top:1px}
+.linea .txt .necesita{color:var(--duda);font-size:.81rem;margin-top:3px;display:block}
+
+button{font:inherit;font-size:.9rem;font-weight:600;color:#fff;border:0;cursor:pointer;
+ border-radius:10px;padding:9px 17px;transition:filter .13s;
+ background:linear-gradient(135deg,var(--acento),var(--acento2));
+ box-shadow:0 4px 16px rgba(123,58,217,.4)}
+button:hover{filter:brightness(1.12)}
+button.flojo{background:#fff;color:var(--acento);box-shadow:none;
+ border:1px solid rgba(124,58,237,.35)}
+button[disabled]{background:transparent;color:var(--suave);box-shadow:none;
+ border:1px dashed var(--linea);cursor:not-allowed}
+
+.charla{display:grid;gap:9px}
+.charla .caja{display:flex;gap:8px;margin-top:4px}
+.charla input{flex:1;font:inherit;padding:11px 15px;border:1px solid var(--linea);
+ border-radius:10px;background:#fff;color:var(--tinta)}
+.charla input::placeholder{color:var(--suave);opacity:.7}
+.charla input:focus{outline:2px solid var(--acento);outline-offset:-1px}
+.mensaje{padding:10px 15px;border-radius:13px;max-width:84%;font-size:.92rem;
+ white-space:pre-wrap;overflow-wrap:anywhere}
+/* Lo que contesta puede ser una lista larga: que quepa y se lea. */
+.mensaje.el{max-width:100%;font-family:inherit}
+.charla{max-height:none}
+.mensaje.tu{background:linear-gradient(135deg,var(--acento),var(--acento2));color:#fff;
+ margin-left:auto;border-bottom-right-radius:4px}
+.mensaje.el{background:var(--hueco);border:1px solid var(--linea);border-bottom-left-radius:4px}
+.mensaje small{display:block;opacity:.65;font-size:.74rem;margin-top:3px}
+
+.nota{background:rgba(138,90,8,.07);border-left:4px solid var(--duda);
+ border-radius:0 12px 12px 0;padding:13px 16px;font-size:.9rem}
+.hecho{background:rgba(29,122,76,.07);border-left:4px solid var(--ok);
+ border-radius:0 12px 12px 0;padding:13px 16px;font-size:.9rem}
+.lista{margin:6px 0 0;padding-left:1.15em;color:var(--suave);font-size:.87rem}
+.lista li{margin:2px 0}
+
+/* ---- actividad: el panel de como va todo ---- */
+.tira{border-radius:16px;padding:16px 20px;display:flex;gap:15px;align-items:center;
+ box-shadow:var(--sombra);border:1px solid var(--linea);background:var(--tarjeta)}
+.tira .bola{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+ font-size:1.15rem;font-weight:700;flex:0 0 auto;color:#fff;background:var(--ok)}
+.tira.mal .bola{background:var(--mal);color:#fff}
+.tira.duda .bola{background:var(--duda);color:#fff}
+.tira b{display:block;font-size:1.04rem;line-height:1.3}
+.tira span{color:var(--suave);font-size:.87rem}
+
+/* El aviso se lee de izquierda a derecha: quien, que pasa, y el dato.
+   Antes era una frase de tres lineas recortada a dos por CSS, asi que
+   se cortaba a media palabra y habia que pasar el raton por encima para
+   enterarse. Lo que hay que leer son las DIRECCIONES, y van sueltas. */
+.aviso{display:flex;gap:18px;padding:14px 18px;border-top:1px solid var(--linea);
+ align-items:flex-start;flex-wrap:wrap}
+.aviso .quien{min-width:190px;flex:1;overflow-wrap:anywhere}
+/* Corregir un correo. Plegado por defecto: abierto en cada ficha,
+   una lista de avisos se convierte en un formulario largo. */
+.corregir{margin-top:8px}
+.corregir summary{cursor:pointer;color:var(--acento);font-size:.84rem;font-weight:600;list-style:none}
+.corregir summary::-webkit-details-marker{display:none}
+.corregir summary:hover{text-decoration:underline}
+.corregir form{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.corregir input{flex:1;min-width:190px;padding:8px 10px;border:1px solid var(--linea);border-radius:8px;font:inherit;font-size:.88rem}
+.corregir button{font-size:.84rem;padding:8px 14px}
+
+.aviso .quien b{font-weight:650;display:block}
+.aviso .quien small{color:var(--suave);font-size:.84rem}
+.aviso .falta{flex:2;min-width:290px;overflow-wrap:anywhere}
+/* El titular, corto y en una linea: "El Excel y A3 no dicen lo mismo".
+   Rojo solo aqui; el dato va en negro, que es lo que hay que comparar. */
+.aviso .falta>b{display:block;font-size:.9rem;font-weight:650;color:var(--mal)}
+.aviso.duda .falta>b{color:var(--duda)}
+/* Los datos, uno por linea y a ancho fijo: asi se ve de un vistazo que
+   BDIAZPINEIRO y BEDIAZPINEIRO se diferencian en una letra. */
+.aviso .dato{display:flex;gap:10px;margin-top:5px;font-size:.84rem;align-items:baseline}
+.aviso .dato i{font-style:normal;color:var(--suave);min-width:5.5em;flex:none;
+ font-size:.78rem;text-transform:uppercase;letter-spacing:.02em}
+.aviso .dato span{font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+/* Los nombres de cliente no se comparan letra a letra: van en la fuente
+   normal, que ocupa mucho menos. */
+.aviso .dato.gente span{font-family:inherit;color:var(--suave)}
+.aviso .falta small{display:block;color:var(--suave);font-size:.84rem;margin-top:7px}
+.aviso .desde{color:var(--suave);font-size:.79rem;white-space:nowrap;margin-left:auto}
+
+.paso{display:flex;gap:14px;padding:10px 18px;border-top:1px solid var(--linea);align-items:center}
+.paso .hora{font-variant-numeric:tabular-nums;color:var(--suave);font-size:.84rem;
+ width:44px;flex:0 0 auto}
+.paso .qu{flex:1;min-width:0}
+.paso .qu b{font-weight:600}
+.paso .qu small{display:block;color:var(--suave);font-size:.83rem}
+
+.prog{display:flex;align-items:center;gap:13px;padding:11px 18px;
+ border-top:1px solid var(--linea);flex-wrap:wrap}
+.prog .nom{flex:1;min-width:170px;font-weight:600;font-size:.93rem}
+.prog .riel{flex:0 0 140px;height:8px;border-radius:999px;background:var(--hueco);
+ border:1px solid var(--linea);overflow:hidden;display:flex}
+.prog .riel i{display:block;height:100%}
+.prog .riel i.ok{background:var(--ok)}
+/* La misma barra, suelta, para la pagina de estado. */
+.tarjeta .riel{height:7px;border-radius:999px;overflow:hidden;
+ background:var(--hueco);border:1px solid var(--linea)}
+.tarjeta .riel i{display:block;height:100%;background:var(--ok)}
+.prog .riel i.mal{background:var(--mal)}
+.prog .riel i.duda{background:var(--duda)}
+.prog .cuantos{font-size:.83rem;color:var(--suave);width:92px;text-align:right;
+ font-variant-numeric:tabular-nums}
+.vacio{padding:15px 18px;color:var(--suave);font-size:.89rem;font-style:italic}
+
+/* ---- lo que sabe repartir el agente principal ---- */
+.reparto{display:flex;gap:14px;align-items:center;padding:12px 18px;
+ border-top:1px solid var(--linea);flex-wrap:wrap}
+.reparto .orden{font-family:"Cascadia Mono",Consolas,monospace;font-size:.82rem;
+ background:var(--hueco);border:1px solid var(--linea);border-radius:7px;
+ padding:3px 9px;flex:0 0 auto;color:var(--acento2)}
+.reparto .txt{flex:1;min-width:190px}
+.reparto .txt b{font-weight:600;font-size:.93rem}
+.reparto .txt small{display:block;color:var(--suave);font-size:.84rem}
+.reparto .quien{font-size:.82rem;color:var(--suave);white-space:nowrap}
+.reparto .quien b{color:var(--tinta);font-weight:600}
+
+/* ---- esta en marcha o no ---- */
+.pulso{display:flex;gap:14px;align-items:center;padding:15px 18px;
+ border-radius:16px;border:1px solid var(--linea);background:var(--tarjeta);
+ box-shadow:var(--sombra);flex-wrap:wrap}
+.pulso .luz{width:11px;height:11px;border-radius:50%;background:var(--ok);
+ flex:0 0 auto;box-shadow:0 0 0 4px rgba(95,211,155,.18)}
+.pulso.mal .luz{background:var(--mal);box-shadow:0 0 0 4px rgba(255,141,132,.18)}
+.pulso.duda .luz{background:var(--duda);box-shadow:0 0 0 4px rgba(240,184,92,.18)}
+.pulso b{display:block;font-size:1rem}
+.pulso span{color:var(--suave);font-size:.87rem}
+.pulso .detalle{margin-left:auto;text-align:right;color:var(--suave);
+ font-size:.8rem;line-height:1.5}
+
+/* ---- calendario: la rejilla del mes ---- */
+.mes{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;
+ background:var(--linea);border-top:1px solid var(--linea)}
+.mes .cabdia{background:var(--tarjeta);padding:9px 6px;text-align:center;
+ font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;
+ color:var(--suave);font-weight:600}
+.celda{background:var(--tarjeta);min-height:96px;padding:7px 8px;
+ display:flex;flex-direction:column;gap:5px}
+.celda.fuera{background:var(--hueco);opacity:.35}
+.celda.nohabil{background:var(--hueco)}
+.celda .num{display:flex;justify-content:space-between;align-items:center;
+ font-size:.8rem;color:var(--suave);font-variant-numeric:tabular-nums}
+.celda .num b{font-weight:650;color:var(--tinta)}
+.celda.hoy .num b{color:#fff;border-radius:999px;padding:1px 9px;
+ background:linear-gradient(135deg,var(--acento),var(--acento2))}
+.celda .num small{font-size:.63rem;text-transform:uppercase;letter-spacing:.05em;
+ color:var(--duda)}
+.chips{display:grid;gap:4px;min-width:0}
+.chip{font-size:.69rem;line-height:1.3;padding:3px 7px;border-radius:7px;
+ background:var(--hueco);border-left:3px solid var(--gris);
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:default}
+.chip.ok{border-left-color:var(--ok)}
+.chip.mal{border-left-color:var(--mal)}
+.chip.duda{border-left-color:var(--duda)}
+.leyenda{display:flex;gap:16px;flex-wrap:wrap;padding:12px 18px;
+ border-top:1px solid var(--linea);font-size:.77rem;color:var(--suave)}
+.leyenda span{display:flex;align-items:center;gap:7px}
+.leyenda i{width:10px;height:10px;border-radius:3px;display:block}
+@media(max-width:760px){
+ .celda{min-height:62px;padding:5px}
+ .chips{display:flex;flex-wrap:wrap;gap:4px}
+ .chip{font-size:0;padding:0;width:8px;height:8px;border-radius:50%;
+  border-left:0;background:var(--gris)}
+ .chip.ok{background:var(--ok)}.chip.mal{background:var(--mal)}
+ .chip.duda{background:var(--duda)}
+}
+
+/* ---- calendario: el detalle de cada dia ---- */
+.dia{display:flex;gap:16px;padding:13px 18px;border-top:1px solid var(--linea);
+ align-items:flex-start;flex-wrap:wrap}
+.dia.hoy{background:rgba(124,58,237,.07)}
+.dia .fecha{flex:0 0 108px;font-variant-numeric:tabular-nums}
+.dia .fecha b{display:block;font-size:1.05rem;font-weight:650}
+.dia .fecha small{color:var(--suave);font-size:.76rem;text-transform:uppercase;
+ letter-spacing:.05em}
+.dia .fecha .festivo{color:var(--duda)}
+.dia .tareas{flex:1;min-width:240px;display:grid;gap:7px}
+.dia .tarea{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.dia .tarea b{font-weight:600;font-size:.93rem}
+.dia .tarea small{color:var(--suave);font-size:.83rem}
+.saltos{display:flex;gap:8px;align-items:center;justify-content:center;
+ flex-wrap:wrap;margin-top:2px}
+.saltos a{padding:7px 15px;border-radius:999px;font-size:.85rem;color:var(--suave);
+ border:1px solid var(--linea);background:var(--hueco)}
+.saltos a:hover{color:var(--tinta);background:var(--hueco)}
+
+/* ---- leer un documento: la herramienta de mirar un papel suelto ---- */
+/* El cuadro donde se suelta el fichero. Es un `label` y no un `div` con
+   JavaScript: pulsando en cualquier parte se abre el selector de
+   ficheros, y arrastrar encima funciona porque dentro hay un
+   `input type=file` de verdad. Sin una linea de script. */
+.soltar{display:block;padding:30px 22px;border-radius:14px;cursor:pointer;
+ border:2px dashed rgba(124,58,237,.35);background:rgba(124,58,237,.035);
+ text-align:center;transition:background .13s,border-color .13s}
+.soltar:hover{background:rgba(124,58,237,.075);border-color:var(--acento)}
+.soltar b{display:block;font-size:1.02rem;font-weight:650}
+.soltar small{display:block;color:var(--suave);margin-top:5px;font-size:.84rem}
+.soltar input{display:block;margin:15px auto 0;font:inherit;font-size:.86rem;
+ max-width:100%}
+.manos{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:15px}
+.manos input[type=text]{padding:8px 12px;border:1px solid var(--linea);
+ border-radius:9px;background:#fff;color:var(--tinta);font:inherit;
+ font-size:.86rem;width:170px}
+.manos label{font-size:.84rem;color:var(--suave)}
+.manos button{padding:9px 22px;border:0;border-radius:999px;cursor:pointer;
+ font:inherit;font-size:.9rem;font-weight:650;color:#fff;
+ background:linear-gradient(135deg,var(--acento),var(--acento2));
+ box-shadow:0 4px 16px rgba(123,58,217,.33)}
+.manos button:hover{filter:brightness(1.07)}
+
+/* Los cuatro campos. Rejilla y no tabla: cada uno lleva debajo la LINEA
+   de la que sale, que es lo que deja comprobar un dato sin abrir el
+   fichero, y eso en una celda de tabla no cabe. */
+.campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));
+ gap:1px;background:var(--linea);border-radius:12px;overflow:hidden}
+.campo{background:var(--tarjeta);padding:14px 16px;min-width:0}
+.campo .cual{font-size:.73rem;text-transform:uppercase;letter-spacing:.06em;
+ color:var(--suave);font-weight:700}
+.campo .valor{display:block;margin-top:6px;font-size:1.22rem;font-weight:650;
+ overflow-wrap:anywhere}
+.campo.importe .valor{font-variant-numeric:tabular-nums}
+.campo .deDonde{display:block;margin-top:7px;font-size:.76rem;
+ color:var(--suave);overflow-wrap:anywhere}
+.campo .porque{display:block;margin-top:6px;font-size:.81rem;color:var(--suave);
+ overflow-wrap:anywhere}
+.campo.vacio{background:rgba(180,35,43,.035)}
+
+/* El texto tal cual. Es la mitad util de esta pagina: cuando un campo
+   sale raro o falta, la pregunta es siempre que habia escrito en el
+   papel, y aqui se lee y se copia. */
+.crudo{margin:0;padding:15px 17px;border-radius:12px;background:#1e2230;
+ color:#e6e3f0;font:12.5px/1.65 ui-monospace,"Cascadia Mono",Consolas,monospace;
+ max-height:50vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;
+ -webkit-font-smoothing:auto}
+
+/* Un PDF con varios documentos dentro: una fila por hoja. Salen TODAS,
+   tambien las que no dieron nada, porque cuarenta filas de las que
+   trece llevan importe dicen que hay veintisiete que mirar; una tabla
+   de trece parece completa. */
+/* Ancho automatico y no `fixed`: el numero de columnas lo pone el PDF
+   -una por campo leido-, asi que no hay anchos que dar de antemano. */
+table.hojas{table-layout:auto}
+.hojas td{vertical-align:top}
+.hojas .nHoja{color:var(--suave);font-variant-numeric:tabular-nums;
+ width:3.2rem;white-space:nowrap}
+.hojas .dato{font-weight:620;font-variant-numeric:tabular-nums}
+.hojas .sinDato{color:var(--suave)}
+.hojas tr.vacia{background:rgba(180,35,43,.028)}
+/* La lupa que pidio Cristian el 03/12: ver la hoja sin abrir el
+   fichero. Va en un `details` y no con JavaScript porque cuarenta
+   hojas abiertas a la vez no se leen, y cerradas tampoco estorban. */
+.hojas tr.datos td{border-bottom:0}
+.hojas tr.lupa td{padding-top:0}
+.hojas details summary{cursor:pointer;color:var(--suave);font-size:.78rem}
+.hojas details .crudo{margin-top:8px;max-height:30vh;font-size:11.5px}
+.hojas .deSuHoja{display:block;margin-top:4px;font-size:.74rem;
+ color:var(--suave);overflow-wrap:anywhere}
+
+table.tabla{width:100%;border-collapse:collapse;table-layout:fixed;
+ font-size:.91rem}
+table.tabla td,table.tabla th{overflow-wrap:break-word}
+table.tabla th{text-align:left;font-weight:500;font-size:.84rem;
+ color:var(--suave);padding:0 14px 14px 0;
+ border-bottom:1px solid rgba(30,34,48,.09)}
+table.tabla td{padding:13px 14px 13px 0;vertical-align:middle;
+ border-bottom:1px solid rgba(30,34,48,.055)}
+table.tabla tbody tr:last-child td{border-bottom:0}
+table.tabla tbody tr:hover td{background:rgba(124,58,237,.045)}
+table.tabla td.importe,table.tabla th.importe{text-align:right;
+ font-variant-numeric:tabular-nums;white-space:nowrap}
+table.tabla td.cuando{white-space:nowrap;color:var(--suave);
+ font-variant-numeric:tabular-nums}
+
+/* El sello: un cuadro redondeado con tres letras o una cifra. Es lo que
+   deja reconocer una fila sin leerla, igual que el logo de un medio en
+   una lista de medios. En blanco sobre color para los tipos de fichero;
+   en tinta suave sobre fondo tenue cuando es una cifra que se busca. */
+.tabla .sello{flex:0 0 auto;width:34px;height:34px;border-radius:11px;
+ display:flex;align-items:center;justify-content:center;font-size:.58rem;
+ font-weight:800;letter-spacing:.04em;color:#fff;background:var(--gris)}
+.tabla .sello.texto{background:linear-gradient(135deg,#8b5cf6,#5b21b6)}
+.tabla .sello.foto{background:linear-gradient(135deg,#e0a52a,#a8690a)}
+.tabla .sello.word{background:linear-gradient(135deg,#3b82c4,#1e4e8c)}
+.tabla .sello.zip{background:linear-gradient(135deg,#9aa1b1,#6b7280)}
+.tabla .sello.ok{background:linear-gradient(135deg,#2e9d67,#166c42)}
+.tabla .sello.mal{background:linear-gradient(135deg,#d2434b,#8f1b22)}
+.tabla .sello.duda{background:linear-gradient(135deg,#c8881a,#8a5a08)}
+.tabla .sello.tenue{width:32px;height:32px;border-radius:10px;
+ font-size:.84rem;font-weight:700;letter-spacing:0;color:var(--acento2);
+ background:rgba(124,58,237,.1);font-variant-numeric:tabular-nums}
+
+/* La celda con sello delante: el sello, y al lado el nombre con su
+   letra pequena. La usan las tres. */
+.tabla .docu{display:flex;align-items:center;gap:12px;min-width:0}
+.tabla .docu .txt{min-width:0}
+.tabla .docu b{display:block;font-weight:600;line-height:1.35}
+.tabla .docu small{display:block;color:var(--suave);font-size:.76rem;
+ margin-top:1px}
+
+/* La luz: la columna que se recorre de arriba abajo para saber en que
+   filas hay que meter mano. El motivo va en su `title` y no en una
+   columna, que ya esta la suya. */
+.tabla .luz{display:block;width:10px;height:10px;border-radius:50%;
+ background:var(--ok);cursor:help}
+.tabla .luz.duda{background:var(--duda)}
+.tabla .luz.mal{background:var(--mal)}
+.tabla .luz.gris{background:var(--gris)}
+
+/* Pastilla suave: de donde sale un dato, o en que estado esta una fila.
+   No es un aviso, asi que de serie no lleva color. */
+.tabla .via{display:inline-block;padding:4px 11px;border-radius:999px;
+ font-size:.75rem;font-weight:600;color:var(--suave);background:var(--hueco)}
+.tabla .via.ojo{color:var(--duda);background:rgba(138,90,8,.1)}
+.tabla .via.ok{color:var(--ok);background:rgba(29,122,76,.11)}
+.tabla .via.mal{color:var(--mal);background:rgba(180,35,43,.1)}
+
+/* El motivo por el que una fila no salio: debajo del nombre, no en una
+   columna propia. Es largo y no cabe en una columna sin romperla. */
+.tabla .motivo{display:block;margin-top:3px;color:var(--mal);
+ font-size:.83rem;line-height:1.45}
+.tabla .apagado{color:var(--gris);font-weight:400}
+
+/* ---- una tabla sola en una pagina ----------------------------------
+   El panel y el informe son una tabla y poco mas, asi que la tabla va
+   en su caja. La ventana no lo necesita: alli las tablas ya viven
+   dentro de una tarjeta. */
+.caja{background:var(--tarjeta);border:1px solid var(--linea);
+ border-radius:var(--radio);box-shadow:var(--sombra);padding:2px 20px 6px}
+.vacio{color:var(--suave);font-style:italic;padding:18px 0}
+/* Una banda por grupo DENTRO de la tabla, igual que la del remitente en
+   la ventana. Antes cada estado era una seccion aparte con sus propias
+   tarjetas, y de un bloque al siguiente no habia nada alineado: la
+   tabla servia de poco. */
+.tabla tr.grupo td{background:var(--hueco);padding:11px 14px 11px 12px;
+ font-size:.76rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.tabla tbody tr.grupo:hover td{background:var(--hueco)}
+.tabla tr.grupo.ok td{color:var(--ok)}
+.tabla tr.grupo.mal td{color:var(--mal)}
+.tabla tr.grupo.duda td{color:var(--duda)}
+.tabla tr.grupo.gris td{color:var(--gris)}
+.tabla tr.grupo .cuantos{float:right;letter-spacing:0;opacity:.75}
+/* El motivo va en rojo porque casi siempre es un fallo. Casi: "este mes
+   no toca" no lo es, y la banda de su grupo lo dice con todas las
+   letras. Una linea roja debajo de "no es un error" se contradice. */
+.tabla .motivo.gris{color:var(--suave)}
+
+/* ---- la oficina en pixeles -------------------------------------------
+   En una tarjeta, con las tarjetas de agente al lado. Nunca sola: sin
+   nombre, rol y estado al lado, el pixel es decoracion. */
+.oficina{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(250px,1fr);
+ gap:16px;align-items:start;margin-bottom:16px}
+@media (max-width:1100px){.oficina{grid-template-columns:1fr}}
+.oficina>*{min-width:0}
+.oficina .escena{padding:14px}
+.oficina .escena .rotulo{display:flex;gap:10px;align-items:baseline;
+ margin:0 0 10px;flex-wrap:wrap}
+.oficina .escena .rotulo b{font-size:1.02rem;font-weight:650}
+
+/* El cuarto. La proporcion la manda el fondo (1920x823), para que las
+   posiciones en % caigan donde tienen que caer en cualquier pantalla. */
+.sala{position:relative;width:100%;aspect-ratio:1920/823;overflow:hidden;
+ border-radius:12px;background:#3b3a5e}
+.sala>img.fondo{display:block;width:100%;height:100%;object-fit:cover}
+/* `pixelated` en TODO lo que se escale: sin esto el navegador interpola
+   y el pixel se ve emborronado, que es justo lo contrario del dibujo. */
+.sala img{image-rendering:pixelated}
+
+/* Cada figura, anclada por su BASE: asi se apoya en el suelo del dibujo
+   aunque el sprite sea mas alto o mas bajo. */
+.sala .figura{position:absolute;left:var(--x);top:var(--y);height:var(--h);
+ transform:translate(-50%,-100%);display:block;line-height:0;
+ transition:left .9s ease-in-out,top .9s ease-in-out}
+.sala .figura img{height:100%;width:auto;display:block}
+.sala a.figura:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* Lo que no se sabe NO se pinta verde: gris de verdad y un poco
+   transparente, para que se note que falta algo y no que esta apagado
+   de adorno. */
+.sala .figura.gris img{filter:grayscale(1) brightness(.78);opacity:.72}
+
+/* La insignia del aviso: cuelga de la cabeza y lleva el contador de
+   verdad. Sin numero no hay insignia. */
+.sala .figura .insignia{position:absolute;top:-2px;left:50%;
+ transform:translate(-50%,-100%);background:var(--duda,#f0a830);
+ color:#2a2340;font-size:.68rem;font-weight:700;border-radius:999px;
+ padding:2px 7px;line-height:1.3;white-space:nowrap;
+ box-shadow:0 2px 6px rgba(0,0,0,.35)}
+
+/* Manuel no es un agente: no lleva luz, ni insignia, ni enlace, y su
+   sitio no cambia. Solo respira, porque esta ahi. */
+.sala .figura.persona{cursor:default}
+
+/* ---- el movimiento ---------------------------------------------------
+   Tres grados, y la diferencia importa:
+     teclea  -> esta en una pasada de verdad
+     respira -> esta, y no esta trabajando
+     nada    -> no da senales. La quietud ES la senal. */
+@keyframes teclea{
+  0%,100%{transform:translateY(0) rotate(0)}
+  25%{transform:translateY(-.9%) rotate(-.35deg)}
+  50%{transform:translateY(0) rotate(0)}
+  75%{transform:translateY(-.6%) rotate(.3deg)}
+}
+@keyframes respira{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-.5%)}
+}
+@keyframes anda{
+  0%,100%{transform:translateY(0) rotate(-1deg)}
+  50%{transform:translateY(-1.4%) rotate(1deg)}
+}
+.sala .figura.trabaja img{animation:teclea 1.15s steps(4,end) infinite}
+.sala .figura.atento img,.sala .figura.espera img,
+.sala .figura.hecho img,.sala .figura.aviso img,
+.sala .figura.persona img{animation:respira 4.2s ease-in-out infinite}
+.sala .figura.gris img{animation:none}
+.sala .figura.andando img{animation:anda .42s steps(2,end) infinite}
+/* Volteo segun hacia donde va. Va en la FIGURA y no en la imagen porque
+   la imagen ya lleva el balanceo: dos animaciones peleando por el mismo
+   `transform` y gana la ultima que se declare. */
+.sala .figura.alreves{transform:translate(-50%,-100%) scaleX(-1)}
+
+/* El resplandor del monitor, SOLO de quien esta trabajando de verdad.
+   No es ambiente: es la senal de que hay una pasada. */
+.sala .figura .luz-mesa{position:absolute;left:50%;bottom:52%;width:150%;
+ aspect-ratio:1;transform:translateX(-50%);pointer-events:none;
+ background:radial-gradient(closest-side,rgba(255,214,140,.5),transparent 70%);
+ animation:titila 2.6s ease-in-out infinite}
+@keyframes titila{0%,100%{opacity:.5}50%{opacity:.95}}
+
+/* Ni bateria ni mareos: con el ajuste del sistema puesto, nada se mueve.
+   La escena se sigue entendiendo porque la informacion esta en el SITIO
+   de cada uno y en su tarjeta, no en que se menee. */
+@media (prefers-reduced-motion:reduce){
+  .sala .figura img,.sala .figura .luz-mesa{animation:none !important}
+  .sala .figura{transition:none !important}
+}
+
+.equipo{display:grid;gap:8px}
+.equipo .quien{display:block;background:var(--tarjeta);border:1px solid var(--linea);
+ border-radius:12px;padding:10px 12px;box-shadow:var(--sombra)}
+.equipo .quien:hover{border-color:var(--acento)}
+.equipo .quien .alto{display:flex;gap:8px;align-items:center}
+.equipo .quien .luz{width:9px;height:9px;border-radius:50%;flex:0 0 9px;
+ background:var(--gris)}
+.equipo .quien.trabaja .luz,.equipo .quien.atento .luz,
+.equipo .quien.hecho .luz{background:var(--ok)}
+.equipo .quien.espera .luz{background:var(--acento)}
+.equipo .quien.aviso .luz{background:var(--duda)}
+.equipo .quien.gris .luz{background:var(--gris)}
+.equipo .quien b{font-weight:650}
+.equipo .quien .papel{color:var(--suave);font-size:.84rem;margin-left:auto}
+.equipo .quien p{margin:5px 0 0;font-size:.88rem;color:var(--suave);
+ line-height:1.45}
+.equipo .quien .cuando{display:block;margin-top:5px;font-size:.8rem;
+ color:var(--suave)}
+/* Lo que no se sabe no se pinta verde: ademas de la luz gris, la tarjeta
+   se marca con un borde discontinuo. Una luz sola es muy facil de
+   pasar por alto en una pantalla que se mira de lejos. */
+.equipo .quien.gris{border-style:dashed}
+
+/* ---- el sello de entorno ---------------------------------------------
+   En TODAS las paginas. El 13/12/2026 una pantalla dijo «hace 648 horas
+   que no hay una pasada buena»: era cierto, y era de una copia local. */
+/* `.sello` a secas NO se puede usar: ya es el circulo del logo en la
+   barra lateral (`aside .marca .sello`). Es la segunda colision de
+   nombre del dia, despues de `_sello(factura)`. */
+.sello-entorno{display:inline-flex;gap:8px;align-items:center;border-radius:999px;
+ padding:4px 12px;font-size:.8rem;font-weight:650;border:1px solid var(--linea);
+ background:var(--tarjeta)}
+.sello-entorno .pip{width:8px;height:8px;border-radius:50%;background:var(--gris)}
+.sello-entorno.ok .pip{background:var(--ok)}
+.sello-entorno.duda .pip{background:var(--duda)}
+.sello-entorno small{font-weight:400;color:var(--suave)}
+
+/* ---- las cifras de portada, con su fuente ----------------------------
+   Cada numero dice de donde sale al pasar por encima. La regla es que un
+   numero que no se puede senalar en el libro, en entrantes o en el
+   registro no va en portada; esto la hace comprobable sin abrir el
+   codigo. */
+.cifra[title]{cursor:help}
+/* La fuente NO hereda las mayusculas del rotulo. Heredandolas gritaba
+   «LIBRO DE ENVIOS, ESTADO EXCEPCION» en cuatro lineas y la tarjeta
+   crecia hasta tapar la oficina de debajo. */
+.cifra .fuente{display:block;text-transform:none;letter-spacing:0;
+ font-size:.7rem;font-weight:400;color:var(--suave);margin-top:6px;
+ line-height:1.35;overflow-wrap:anywhere}
+/* Las cifras pasan de CUATRO COLUMNAS FIJAS a tantas como quepan.
+   Con `repeat(4,1fr)` y el pie de la fuente dentro, en un movil de
+   375 px la fila se salia de la pantalla y se llevaba por delante la
+   oficina de debajo. Manuel la va a mirar desde el movil. */
+.cifras{grid-template-columns:repeat(auto-fit,minmax(142px,1fr));
+ align-items:stretch}
+.cifra{min-width:0}
+</style></head><body><aside><div class="marca"><span class="sello"><svg viewBox="0 0 461.62 282.49" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ATC"><path fill="currentColor" d="M429.56,70.57v-.17h9.05V23.07H161.98c-76.63,0-138.97,62.34-138.97,138.97v92.89h47.5v-92.89c0-50.43,41.03-91.46,91.46-91.46h52.51v184.35h47.5V70.57h70.14c-15.2,19.72-24.2,44.19-24.2,70.67,0,65.16,54.56,118.18,121.63,118.18h9.05v-47.46l-9.05-.04c-40.87,0-74.13-31.7-74.13-70.67s33.25-70.67,74.13-70.67Z"/><circle fill="currentColor" cx="138.75" cy="177.37" r="32.63"/></svg></span><span class="nombre">Agentes de ATC</span></div><nav><a class="" href="index.html" title="Inicio"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span><span class="txt">Inicio</span></a><a class="" href="principal.html" title="Agente principal"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.9 2.9M16.2 16.2l2.9 2.9M19.1 4.9l-2.9 2.9M7.8 16.2l-2.9 2.9"/></svg></span><span class="txt">Agente principal</span></a><div class="grupo">Agentes</div><a class="hijo" href="agente-recepcion.html" title="Correo"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span class="txt">Correo</span></a><a class="hijo" href="agente-datos.html" title="Datos de A3"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><span class="txt">Datos de A3</span></a><a class="hijo" href="agente-contabilidad.html" title="Contabilidad"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h4"/></svg></span><span class="txt">Contabilidad</span></a><a class="" href="tabla.html" title="La tabla de A3"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg></span><span class="txt">La tabla de A3</span></a><a class="" href="leer.html" title="Leer un documento"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8"/><path d="M14 3l5 5h-5z"/><circle cx="16.5" cy="15.5" r="3.5"/><path d="M19 18l2.5 2.5"/></svg></span><span class="txt">Leer un documento</span></a><a class="" href="calendario.html" title="Calendario"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="txt">Calendario</span></a><a class="" href="actividad.html" title="Actividad"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></span><span class="txt">Actividad</span></a><a class="activo" href="estado.html" title="Estado"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 11l2.5 2.5L16 8"/></svg></span><span class="txt">Estado</span></a><a class="" href="tareas.html" title="Tareas"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 5.8l1.4 1.4L8 4.6"/><path d="M4 11.8l1.4 1.4L8 10.6"/><path d="M4 17.8l1.4 1.4L8 16.6"/></svg></span><span class="txt">Tareas</span></a></nav><footer><span class="nombre">Shokunin Technologies</span><a class="plegar" href="/lateral?vuelve=/estado" title="Plegar el menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9.5 4v16"/></svg></a></footer></aside><main><div class="barra"><div><h1>Estado</h1><span class="donde">Que esta hecho, que falta y de quien depende</span><span class="sello-entorno ok"><span class="pip"></span>INSTALADO<small>La instalacion de ATC, en Stevens.</small></span></div><span class="modo real">DESTINATARIOS REALES · ficheros</span></div><div class="contenido"><div class="ancho"><div class="cifras"><div class="cifra ok"><b>13</b><span>capacidades hechas</span></div><div class="cifra"><b>26</b><span>declaradas</span></div><div class="cifra"><b>0</b><span>pruebas en 0 bloques</span></div><div class="cifra"><b>&mdash;</b><span>clientes en A3</span></div></div><h2 style="margin-top:14px">Lo que falta por decidir o por recibir</h2><div class="cifras"><div class="cifra mal"><b>1</b><span>bloquea</span></div><div class="cifra duda"><b>1</b><span>por decidir</span></div><div class="cifra"><b>1</b><span>esperando a otros</span></div><div class="cifra ok"><b>1</b><span>ya cerrados</span></div></div><div class="tarjeta"><div class="cab"><h2>Bloquea</h2><span class="sub">1</span></div><div class="linea"><div class="txt"><b>Ejemplo de algo que bloquea: falta un dato sin el que no se puede seguir</b><small>Quien puede resolverlo &middot; abierto hace 348 dias</small><span class="necesita">Desbloquea: Que se desatasca cuando llegue</span><small>Las fichas de verdad llevan aqui el historial de la decision: de donde salio, que se probo y por que sigue abierta.</small></div><span class="pastilla mal">Quien puede resolverlo</span></div></div><div class="tarjeta"><div class="cab"><h2>Por decidir</h2><span class="sub">1</span></div><div class="linea"><div class="txt"><b>Ejemplo de algo que decidimos nosotros</b><small>Cesar &middot; abierto hace 348 dias</small></div><span class="pastilla duda">Cesar</span></div></div><div class="tarjeta"><div class="cab"><h2>Esperando a un tercero</h2><span class="sub">1</span></div><div class="linea"><div class="txt"><b>Ejemplo de algo que depende de un tercero</b><small>Un tercero &middot; abierto hace 348 dias</small></div><span class="pastilla gris">Un tercero</span></div></div><div class="tarjeta"><div class="cab"><h2>Cerrado</h2><span class="sub">1</span></div><div class="linea"><div class="txt"><b>Ejemplo de algo cerrado, que no se borra</b><small>Cesar &middot; cerrado en 7 dias</small><small>Lo cerrado se queda: saber que una decision estuvo seis dias abierta explica por que el codigo hace lo que hace.</small></div><span class="pastilla ok">Cesar</span></div></div><h2 style="margin-top:14px">La copia del libro de envios</h2><div class="tarjeta"><div class="cab"><h2>Copias del libro</h2><span class="de">se hace sola al acabar cada pasada</span></div><div class="cuerpo"><div class="cifras"><div class="cifra mal" title="una copia cuenta solo si abre y pasa integrity_check"><b>0</b><span>copias que sirven</span><span class="fuente">datos/copias, abierta una a una</span></div><div class="cifra mal"><b>ninguna</b><span>la ultima que sirve</span><span class="fuente">por la fecha de su nombre</span></div></div><div class="nota">NO HAY NINGUNA COPIA BUENA del libro de envios. Si el libro se pierde, la siguiente pasada vuelve a mandar todo lo que ya salio</div><div class="nota">solo hay copia en este mismo disco. Protege de que el libro se corrompa o se borre, NO de que muera el disco. El segundo destino se pone en config/copia.json y esta sin decidir</div><p class="pie">Si el libro se pierde, la siguiente pasada vuelve a mandar todo lo que ya salio. Por consola: <code>python -m herramientas.copia</code>.</p></div></div><h2 style="margin-top:14px">Lo que esta construido</h2><div class="tarjeta"><div class="cab"><h2>Agente de recepcion</h2><span class="sub">5 de 6 <span class="pastilla ok">en marcha</span></span></div><div class="cuerpo" style="padding-bottom:4px"><div class="sub">Prepara y envia los correos recurrentes a los clientes</div><div class="riel" style="margin-top:10px"><i style="width:83%"></i></div></div><div class="linea"><div class="txt"><b>Revisar y enviar lo que toque</b><small>ejecutar &middot; Cada hora, de 9 a 18</small></div><span class="pastilla ok">hecho</span></div><div class="linea"><div class="txt"><b>Meter a un cliente en una tarea</b><small>marcar &middot; A peticion</small></div><span class="pastilla ok">hecho</span></div><div class="linea"><div class="txt"><b>Sacar a un cliente de una tarea</b><small>desmarcar &middot; A peticion</small></div><span class="pastilla ok">hecho</span></div><div class="linea"><div class="txt"><b>Volver a intentar lo de un cliente</b><small>reenviar &middot; A peticion</small></div><span class="pastilla ok">hecho</span></div><div class="linea"><div class="txt"><b>Decir como esta todo</b><small>estado</small></div><span class="pastilla ok">hecho</span></div><div class="linea"><div class="txt"><b>Avisar de un contrato que termina</b><small>avisar_contrato &middot; Semanal</small><span class="necesita">Necesita: El texto del correo, que lo escribe ATC. La fecha ya la da el administrador de datos</span></div><span class="pastilla duda">falta</span></div></div><div class="tarjeta"><div class="cab"><h2>Administrador de base de datos</h2><span class="sub">8 de 11 <span class="pastilla ok">en marcha</span></span></div><div class="cuerpo" style="padding-bottom:4px"><div class="sub">Trae los datos de A3 y los deja en condiciones para que los usen los demas agentes</div><div class="riel" style="margin-top:10px"><i style="width:73%"></i></div></div><div class="linea"><div class="txt"><b>Refrescar todo lo que se lee solo</b><small>a3_refrescar &middot; Cada 8 dias</small></div><span class="pastilla ok">hecho</span></div><div class="linea"><div class="txt"><b>Decir que datos de A3 hay</b><small>a3_estado &middot; A peticion</small></div><span class="pastilla ok">hecho</span></div><div class="linea"><div class="txt"><b>Contratos temporales que se acaban</b><small>a3_contratos &middot; Cada 8 dias</small></div><span class="pastilla ok">hecho</span></div><div class="linea"><div class="txt"><b>Que empresas hay en A3, y que ha cambiado</b><small>a3_empresas &middot; Cada 8 dias</small></div><span class="pastilla ok">hecho</span></div><div class="linea"><div class="txt"><b>Que empresas tiene cada programa de A3</b><small>a3_censo &middot; Cada 8 dias</small></div><span class="pastilla ok">hecho</span></div><div class="linea"><div class="txt"><b>Cotejar los correos con A3</b><small>a3_correos &middot; Antes de cada tanda</small></div><span class="pastilla ok">hecho</span></div><div class="linea"><div class="txt"><b>Bajarse las nominas de A3</b><small>a3_descargar &middot; Cada 8 dias, cuando se le pida</small><span class="necesita">Necesita: A3ASESOR abierto en esta misma sesion de Windows y arrancar con --con-a3. Y decidir en que sesion corren los agentes: abre ventanas de A3 encima de quien este trabajando</span></div><span class="pastilla duda">hecho, pide A3</span></div><div class="linea"><div class="txt"><b>Bajarse lo de A3ASESOR eco</b><small>a3_descargar_eco &middot; Por decidir</small><span class="necesita">Necesita: Un bot para eco, y saber que trae eco</span></div><span class="pastilla duda">falta</span></div><div class="linea"><div class="txt"><b>Bajarse lo de A3ASESOR ges</b><small>a3_descargar_ges &middot; Por decidir</small><span class="necesita">Necesita: Un bot para ges</span></div><span class="pastilla duda">falta</span></div><div class="linea"><div class="txt"><b>Rotar las descargas con auditoria</b><small>a3_rotar &middot; En cada descarga</small></div><span class="pastilla duda">hecho, se pide</span></div><div class="linea"><div class="txt"><b>La tabla unica de la que beben todos</b><small>manantial &middot; En cada descarga</small></div><span class="pastilla ok">hecho</span></div></div><div class="tarjeta"><div class="cab"><h2>Agente de contabilidad</h2><span class="sub">0 de 9 <span class="pastilla mal">sin construir</span></span></div><div class="cuerpo" style="padding-bottom:4px"><div class="sub">Tareas contables recurrentes, hoy manuales, sobre los datos de A3</div><div class="riel" style="margin-top:10px"><i style="width:0%"></i></div></div><div class="linea"><div class="txt"><b>Calendario de plazos por cliente</b><small>calendario_fiscal &middot; Trimestral, con avisos semanales</small><span class="necesita">Necesita: La lista de obligaciones de cada cliente</span></div><span class="pastilla duda">falta</span></div><div class="linea"><div class="txt"><b>Quien no ha mandado la documentacion</b><small>falta_documentacion &middot; Semanal en campana</small><span class="necesita">Necesita: Saber que documentos se esperan de cada cliente</span></div><span class="pastilla duda">falta</span></div><div class="linea"><div class="txt"><b>Facturas recibidas sin asiento</b><small>facturas_sin_contabilizar &middot; Mensual, antes del cierre</small><span class="necesita">Necesita: Leer facturas y asientos de A3</span></div><span class="pastilla duda">falta</span></div><div class="linea"><div class="txt"><b>Facturas duplicadas o repetidas</b><small>facturas_duplicadas &middot; Mensual</small><span class="necesita">Necesita: Leer asientos de A3</span></div><span class="pastilla duda">falta</span></div><div class="linea"><div class="txt"><b>Cuadre del banco con lo contabilizado</b><small>cuadre_extractos &middot; Mensual</small><span class="necesita">Necesita: Extracto bancario y asientos de A3</span></div><span class="pastilla duda">falta</span></div><div class="linea"><div class="txt"><b>Resumen mensual por cliente</b><small>resumen_mensual &middot; Mensual</small><span class="necesita">Necesita: Leer A3</span></div><span class="pastilla duda">falta</span></div><div class="linea"><div class="txt"><b>Avisar de cifras raras</b><small>desviaciones &middot; Mensual</small><span class="necesita">Necesita: Historico de varios meses en A3</span></div><span class="pastilla duda">falta</span></div><div class="linea"><div class="txt"><b>Facturas vencidas y no cobradas</b><small>facturas_vencidas &middot; Mensual</small><span class="necesita">Necesita: Vencimientos y cobros de A3</span></div><span class="pastilla duda">falta</span></div><div class="linea"><div class="txt"><b>Contabilizar lo que se repite igual</b><small>asientos_recurrentes &middot; Mensual</small><span class="necesita">Necesita: Escritura en A3 y acuerdo expreso de ATC</span></div><span class="pastilla mal">escribe en A3</span></div></div><div class="tarjeta"><div class="cab"><h2>Los datos que ya tiene</h2></div><div class="cuerpo"><ul class="lista"><li><b>&mdash;</b> clientes fichados en A3, <b>&mdash;</b> con correo</li><li>Las empresas con nominas cruzan por CIF con el listado de clientes</li><li>Los siete programas de A3, documentados en <code>docs/a3_leyenda.md</code></li></ul></div></div></div></div></main></body></html>
