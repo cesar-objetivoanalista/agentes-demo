@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentes de ATC</title>
+<style>:root{color-scheme:light;--fondo:#f4f3f7;--tinta:#1e2230;--suave:#646b7d;--linea:rgba(30,34,48,.12);--tarjeta:#ffffff;--hueco:#edebf3;--acento:#7c3aed;--acento2:#5b21b6;--ok:#1d7a4c;--mal:#b4232b;--duda:#8a5a08;--gris:#6b7280;--sombra:0 1px 2px rgba(20,16,40,.05),0 8px 24px rgba(20,16,40,.07);}</style>
+<style>
+body{margin:0;padding:24px 16px 48px;background:var(--fondo);color:var(--tinta);
+ font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+.hoja{max-width:720px;margin:0 auto}
+h1{font-size:1.3rem;margin:0 0 4px}
+.cuando{color:var(--suave);font-size:.88rem;margin:0 0 20px}
+.cifras{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 20px}
+.cifra{background:var(--tarjeta);border:1px solid var(--linea);border-radius:12px;
+ padding:14px;text-align:center}
+.cifra b{display:block;font-size:1.8rem;line-height:1.1}
+.cifra span{display:block;margin-top:4px;font-size:.72rem;letter-spacing:.07em;
+ text-transform:uppercase;color:var(--suave)}
+.ok b{color:var(--ok)} .mal b{color:var(--mal)}
+ul{list-style:none;padding:0;margin:0}
+li{margin:0 0 8px}
+a{display:block;background:var(--tarjeta);border:1px solid var(--linea);
+ border-radius:12px;padding:14px 16px;color:var(--tinta);text-decoration:none}
+h2{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+ color:var(--suave);margin:24px 0 10px}
+@media (min-width:600px){.cifras{grid-template-columns:repeat(4,1fr)}}
+</style></head><body><div class="hoja">
+<h1>Agentes de ATC</h1>
+<p class="cuando">Ultima pasada: 14/12/2026 a las 18:31</p>
+<div class="cifras">
+<div class="cifra ok"><b>4</b><span>enviados</span></div>
+<div class="cifra mal"><b>1</b><span>sin salir</span></div>
+<div class="cifra"><b>0</b><span>sin confirmar</span></div>
+<div class="cifra"><b>0</b><span>nada que enviar</span></div>
+</div>
+<h2>Como esta todo</h2>
+<ul><li><a href="panel.html">Panel: lo que falta por salir</a></li></ul>
+<h2>Los ultimos dias</h2>
+<ul><li><a href="2026-12-14.html">Informe del 2026-12-14</a></li></ul>
+</div></body></html>
