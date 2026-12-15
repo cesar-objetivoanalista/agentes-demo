@@ -1257,7 +1257,7 @@ body{font-weight:300}
   <section class="view" id="view-correo" aria-label="Correo" hidden>
     <div class="hello">
       <h1>Correo</h1>
-      <p>Envíos el día 1 y el 25. El próximo sale el <strong>jueves 24 de diciembre</strong>, adelantado por Navidad.</p>
+      <p>Envíos el día 1 y el 25. El próximo sale el <strong>viernes 18 de diciembre</strong>, adelantado por Navidad.</p>
     </div>
 
     <div class="stats three" aria-label="Resumen de correo">
@@ -1270,8 +1270,8 @@ body{font-weight:300}
         <div class="lab">Esperando un documento</div>
       </div>
       <div class="stat next">
-        <div class="num">24 <small>dic</small></div>
-        <div class="lab">Próximo envío · jueves</div>
+        <div class="num">18 <small>dic</small></div>
+        <div class="lab">Próximo envío · viernes</div>
       </div>
     </div>
 
@@ -1465,7 +1465,7 @@ body{font-weight:300}
   <section class="view" id="view-calendario" aria-label="Calendario" hidden>
     <div class="hello">
       <h1>Calendario</h1>
-      <p>Lo próximo es el envío del <strong>jueves 24 de diciembre</strong>. Toca un día y ves qué sale.</p>
+      <p>Lo próximo es el envío del <strong>viernes 18 de diciembre</strong>. Toca un día y ves qué sale.</p>
     </div>
 
     <div class="cal-chips" aria-label="La regla de los envíos">
@@ -1503,7 +1503,7 @@ body{font-weight:300}
       <div class="stat read"><div class="num week-total-num">43</div><div class="lab">Envíos esta semana</div></div>
       <div class="stat"><div class="num sent-today-num">0</div><div class="lab">Enviados hoy</div></div>
       <div class="stat wait wait-card"><div class="num wait-num">1</div><div class="lab">Esperando un documento</div></div>
-      <div class="stat next"><div class="num">24 <small>dic</small></div><div class="lab">Próximo envío · jueves</div></div>
+      <div class="stat next"><div class="num">18 <small>dic</small></div><div class="lab">Próximo envío · viernes</div></div>
     </div>
 
     <section class="card" aria-label="Envíos por día">
@@ -1541,7 +1541,7 @@ body{font-weight:300}
       <div class="rows breakdown">
         <div class="row">
           <span class="when"><b class="week-total-num">43</b><span>envíos</span></span>
-          <div class="what"><div class="name">Sabela · Correo</div><p id="informes-sabela-texto">1 correo espera un documento; el envío del jueves 24 sigue programado.</p></div>
+          <div class="what"><div class="name">Sabela · Correo</div><p id="informes-sabela-texto">1 correo espera un documento; el envío del viernes 18 sigue programado.</p></div>
           <span class="status st-amber" id="informes-sabela-status">Esperando</span>
         </div>
         <div class="row">
@@ -1638,10 +1638,10 @@ body{font-weight:300}
           <div class="who"><div class="name">Sabela</div><p class="role">Correo y envíos</p></div>
           <span class="status st-amber" id="estado-sabela-status">Esperando</span>
         </div>
-        <p class="estado-frase" id="estado-sabela-frase">Un correo está pendiente: falta un documento en la carpeta del cliente. El envío del jueves 24 sigue programado.</p>
+        <p class="estado-frase" id="estado-sabela-frase">Un correo está pendiente: falta un documento en la carpeta del cliente. El envío del viernes 18 sigue programado.</p>
         <div class="estado-meta">
           <div><span>Última señal</span><b class="signal amber" id="estado-sabela-senal"><i></i>Hoy, 08:40</b></div>
-          <div><span>Próximo paso</span><b>Envío · jueves 24</b></div>
+          <div><span>Próximo paso</span><b>Envío · viernes 18</b></div>
         </div>
       </article>
 
@@ -1998,14 +1998,14 @@ body{font-weight:300}
     }
     if(/quedan por enviar|queda por enviar|por enviar/.test(t)){
       return documentoResuelto
-        ? 'Hoy no queda ningún correo por enviar. El próximo envío programado sale el jueves 24 de diciembre, a primera hora.'
-        : 'Queda 1 correo por enviar: está esperando un documento. Aparte, el próximo envío programado sale el jueves 24 de diciembre, a primera hora.';
+        ? 'Hoy no queda ningún correo por enviar. El próximo envío programado sale el viernes 18 de diciembre, a primera hora.'
+        : 'Queda 1 correo por enviar: está esperando un documento. Aparte, el próximo envío programado sale el viernes 18 de diciembre, a primera hora.';
     }
     if(/tareas|este mes.*(hay|queda|viene)|qué hay este mes/.test(t)){
       var pendientes=[];
       if(!documentoResuelto){pendientes.push('que llegue el documento del correo pendiente');}
       if(!proveedorGuardado){pendientes.push('revisar el proveedor de una factura');}
-      return 'Este mes queda el refresco de datos del martes 22, el envío del jueves 24 y el recordatorio del lunes 28. El envío del día 1 de enero pasa al lunes 4, porque el 1 es festivo. Todo sale solo.'
+      return 'Este mes queda el refresco de datos del martes 22, el envío del viernes 18 y el recordatorio del lunes 28. El envío del día 1 de enero pasa al lunes 4, porque el 1 es festivo. Todo sale solo.'
         +(pendientes.length?' Solo hace falta '+pendientes.join(' y ')+'.':' Y no hay nada pendiente de vuestra parte.');
     }
     if(/se ha hecho|hecho este mes|este mes/.test(t)){
@@ -2025,14 +2025,14 @@ body{font-weight:300}
     }
     if(/cu[aá]ndo|env[ií]o|correo|sabela|sale|saldr/.test(t)){
       return documentoResuelto
-        ? 'El correo que estaba pendiente ya salió hoy. El próximo envío programado es el jueves 24 de diciembre, a primera hora: es el del día 25, adelantado porque el 25 es Navidad.'
-        : 'El próximo envío sale el jueves 24 de diciembre, a primera hora. Es el del día 25, adelantado porque el 25 es Navidad. El siguiente, el del 1 de enero, pasa al lunes 4 porque el 1 es festivo.';
+        ? 'El correo que estaba pendiente ya salió hoy. El próximo envío programado es el viernes 18 de diciembre, a primera hora: es el del día 25, adelantado porque el 25 es Navidad.'
+        : 'El próximo envío sale el viernes 18 de diciembre, a primera hora. Es el del día 25, adelantado porque el 25 es Navidad. El siguiente, el del 1 de enero, pasa al lunes 4 porque el 1 es festivo.';
     }
     if(/dato|a3|cliente|empresa|refresco/.test(t)){
       return 'La base de clientes está al día: 128 empresas, refrescada el sábado 12. El próximo refresco es el martes 22 y quedan 4 correos por confirmar.';
     }
     if(/calendario|fecha|festivo|navidad|enero/.test(t)){
-      return 'Los envíos salen el día 1 y el 25 de cada mes. El del día 1 pasa al siguiente día laborable y el del 25 se adelanta al laborable anterior: por eso el de Navidad sale el jueves 24 y el de Año Nuevo, el lunes 4 de enero. En enero, abril, julio y octubre va además el recordatorio de trimestre, y en enero y julio, el semestral.';
+      return 'Los envíos salen el día 1 y el 25 de cada mes. El del día 1 pasa al siguiente día laborable y el del 25 se adelanta al laborable anterior: por eso el de Navidad sale el viernes 18 y el de Año Nuevo, el lunes 4 de enero. En enero, abril, julio y octubre va además el recordatorio de trimestre, y en enero y julio, el semestral.';
     }
     if(/estado|agente|funciona|bien|todo/.test(t)){
       return pendientes().length
@@ -2227,14 +2227,14 @@ body{font-weight:300}
     setText('correo-espera-nombre','Correo pendiente enviado');
     setText('correo-espera-texto','Sabela comprobó la carpeta y lo envió por Outlook.');
     setStatus('correo-espera-status','Enviado','st-mint');
-    setText('informes-sabela-texto','Correo pendiente enviado hoy; el envío del jueves 24 sigue programado.');
+    setText('informes-sabela-texto','Correo pendiente enviado hoy; el envío del viernes 18 sigue programado.');
     setStatus('informes-sabela-status','Enviado','st-mint');
     setText('actividad-sabela-nombre','Sabela envió el correo pendiente');
     setText('actividad-sabela-texto','Comprobó la carpeta, encontró el documento y lo envió por Outlook.');
     setText('actividad-sabela-hora','ahora');
     setText('actividad-semana-nombre','44 envíos en la semana');
     setStatus('estado-sabela-status','Enviado','st-mint');
-    setText('estado-sabela-frase','Comprobó la carpeta, encontró el documento y envió el correo pendiente por Outlook. El envío del jueves 24 sigue programado.');
+    setText('estado-sabela-frase','Comprobó la carpeta, encontró el documento y envió el correo pendiente por Outlook. El envío del viernes 18 sigue programado.');
     var senal=document.getElementById('estado-sabela-senal');
     if(senal){senal.classList.remove('amber');}
     actualizarPendientes();
@@ -2486,7 +2486,7 @@ body{font-weight:300}
       '2026-12-12':{lab:'datos',desde:'Datos de A3',tag:'Refresco de datos',cls:'st-grey',
         items:['La base de clientes se puso al día: 128 empresas.']},
       '2026-12-15':{lab:'hoy',desde:'Hoy',tag:'Hoy',cls:'st-violet',
-        items:['Sin envío programado hoy.','El próximo sale el jueves 24 de diciembre.']},
+        items:['Sin envío programado hoy.','El próximo sale el viernes 18 de diciembre.']},
       '2026-12-22':{lab:'datos',desde:'Datos de A3',tag:'Refresco de datos',cls:'st-grey',
         items:['La base de clientes se pone al día sola, sin tocar nada.']},
       '2026-12-28':{lab:'aviso',desde:'Sabela · Correo',tag:'Recordatorio',cls:'st-grey',
