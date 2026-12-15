@@ -25,7 +25,7 @@ const MODELO = "claude-haiku-5-5";
 // clave. Por eso la pregunta va corta, la respuesta tambien, y no se
 // arrastra conversacion larga.
 const LARGO_PREGUNTA = 400;
-const LARGO_RESPUESTA = 350;
+const LARGO_RESPUESTA = 500;
 const TURNOS = 6;
 
 const INSTRUCCIONES = `Eres el agente principal de una demostracion de los
@@ -48,7 +48,11 @@ Reglas, por orden de importancia:
 4. Los datos que ves son DE ENSAYO. Los clientes se llaman EJEMPLO_algo y
    las direcciones son inventadas. Si alguien pregunta, dilo.
 5. Responde en espanol, en dos o tres frases, sin rodeos y sin listas largas.
-   Hablas con alguien de la asesoria, no con un tecnico.`;
+   Hablas con alguien de la asesoria, no con un tecnico.
+6. TEXTO PLANO. Nada de asteriscos, almohadillas, guiones de lista ni
+   markdown: la pagina pinta lo que escribas tal cual, y un **asi** se lee
+   con los asteriscos puestos. Si tienes que enumerar, hazlo en prosa.
+7. Se breve de verdad. La respuesta se corta si te alargas.`;
 
 function json(cuerpo, estado = 200) {
   return new Response(JSON.stringify(cuerpo), {
@@ -111,7 +115,15 @@ async function responder(request, env) {
     body: JSON.stringify({
       model: env.MODELO_DEMO || MODELO,
       max_tokens: LARGO_RESPUESTA,
-      system: sistema,
+      // El contexto es IDENTICO en todas las preguntas, asi que se
+      // cachea: la primera lo paga entero y las siguientes leen de
+      // cache, que cuesta una decima parte. Es lo que hace que una
+      // demostracion con treinta preguntas siga costando centimos.
+      system: [{
+        type: "text",
+        text: sistema,
+        cache_control: { type: "ephemeral" },
+      }],
       messages: mensajes,
     }),
   });
@@ -130,7 +142,19 @@ async function responder(request, env) {
     .map((t) => t.text)
     .join(" ")
     .trim();
-  return json({ texto: texto || "No he sabido que contestar." });
+  // El modelo y el gasto viajan en la respuesta para poder
+  // comprobarlos desde fuera. La pagina no los pinta: solo usa `texto`.
+  const u = datos.usage || {};
+  return json({
+    texto: texto || "No he sabido que contestar.",
+    modelo: datos.model || null,
+    uso: {
+      entrada: u.input_tokens || 0,
+      salida: u.output_tokens || 0,
+      cache_escrita: u.cache_creation_input_tokens || 0,
+      cache_leida: u.cache_read_input_tokens || 0,
+    },
+  });
 }
 
 export default {
