@@ -25,7 +25,7 @@ const MODELO = "claude-haiku-5-5";
 // clave. Por eso la pregunta va corta, la respuesta tambien, y no se
 // arrastra conversacion larga.
 const LARGO_PREGUNTA = 400;
-const LARGO_RESPUESTA = 500;
+const LARGO_RESPUESTA = 700;
 const TURNOS = 6;
 
 const INSTRUCCIONES = `Eres el agente principal de una demostracion de los
@@ -124,6 +124,19 @@ async function responder(request, env) {
         text: sistema,
         cache_control: { type: "ephemeral" },
       }],
+      // SIN PENSAR, y es lo que arregla el fallo del 15/12/2026.
+      // Con el contexto de la demo delante, Haiku abria un bloque
+      // `thinking`, se comia los 500 tokens pensando y terminaba por
+      // `max_tokens` sin haber escrito una linea de respuesta. Abajo
+      // solo se recogen los bloques de texto, asi que no habia texto
+      // que recoger y la pagina decia «No he sabido que contestar»:
+      // parecia que el agente no sabia, y lo que pasaba es que no le
+      // dio tiempo a hablar.
+      // Medido con la misma pregunta: pensando, 500 tokens y nada;
+      // sin pensar, 239 tokens y la respuesta entera. Subir el tope a
+      // 2000 tambien la arreglaba, con 728 tokens de salida: tres
+      // veces el gasto para decir lo mismo.
+      thinking: { type: "disabled" },
       messages: mensajes,
     }),
   });
@@ -146,7 +159,10 @@ async function responder(request, env) {
   // comprobarlos desde fuera. La pagina no los pinta: solo usa `texto`.
   const u = datos.usage || {};
   return json({
-    texto: texto || "No he sabido que contestar.",
+    texto: texto || (datos.stop_reason === "max_tokens"
+      ? "La respuesta se me ha hecho larga y me he quedado a medias. "
+        + "Preguntamelo mas concreto."
+      : "No he sabido que contestar."),
     modelo: datos.model || null,
     uso: {
       entrada: u.input_tokens || 0,
