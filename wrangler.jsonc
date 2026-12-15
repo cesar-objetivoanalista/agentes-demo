@@ -1,7 +1,14 @@
 {
+  // El sitio de la demostracion. `main` hace que las peticiones pasen
+  // antes por el Worker -que es quien atiende /api/chat- y lo demas lo
+  // sirve el mismo, con `binding` para poder pedirle los ficheros.
+  // La clave del modelo NO va aqui: es un secreto de Cloudflare, en
+  // Settings > Variables and Secrets, con el nombre CLAVE_ANTHROPIC.
   "name": "app",
   "compatibility_date": "2026-12-01",
+  "main": "worker.js",
   "assets": {
-    "directory": "./public"
+    "directory": "./public",
+    "binding": "ASSETS"
   }
 }
