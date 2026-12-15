@@ -1802,7 +1802,7 @@ body{font-weight:300}
   <button type="button" id="collapse" aria-label="Colapsar menú" aria-expanded="true" title="Colapsar menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/></svg><span class="nav-label" id="collapse-label">Colapsar</span></button>
 </nav>
 
-<script>window.ATC={"hoy": [2026, 12, 15], "tareas": {"1": ["Recordatorio mensual a autónomos", "Recordatorio mensual a sociedades"], "25": ["Envío semestral del FLC"]}, "festivos": {"2026-12-25": "Natividad del Señor", "2027-01-01": "Ano Nuevo", "2027-01-06": "Epifania del Senor", "2027-03-19": "San Xose (autonomico)", "2027-03-25": "Jueves Santo", "2027-03-26": "Viernes Santo", "2027-05-01": "Fiesta del Trabajo", "2027-05-17": "Día das Letras Galegas (autonomico)", "2027-10-12": "Fiesta Nacional de España", "2027-11-01": "Todos los Santos", "2027-12-06": "Día de la Constitución", "2027-12-08": "Inmaculada Concepción", "2027-12-25": "Natividad del Señor"}, "avisos": {"sabela": {"cliente": "EJEMPLO_ASESORIA_VIGO_SC", "tarea": "Factura de alquiler"}}};</script><script>
+<script>window.ATC={"hoy": [2026, 12, 15], "tareas": {"1": ["Recordatorio mensual a autónomos", "Recordatorio mensual a sociedades"], "5": ["Factura de alquiler"], "10": ["Listado de costes de conductores", "Resumen de nóminas"], "20": ["Envío mensual del FLC"], "25": ["Envío semestral del FLC"], "0": ["Relacion mensual de vencimientos"]}, "festivos": {"2026-12-25": "Natividad del Señor", "2027-01-01": "Ano Nuevo", "2027-01-06": "Epifania del Senor", "2027-03-19": "San Xose (autonomico)", "2027-03-25": "Jueves Santo", "2027-03-26": "Viernes Santo", "2027-05-01": "Fiesta del Trabajo", "2027-05-17": "Día das Letras Galegas (autonomico)", "2027-10-12": "Fiesta Nacional de España", "2027-11-01": "Todos los Santos", "2027-12-06": "Día de la Constitución", "2027-12-08": "Inmaculada Concepción", "2027-12-25": "Natividad del Señor"}, "avisos": {"sabela": {"cliente": "EJEMPLO_ASESORIA_VIGO_SC", "tarea": "Factura de alquiler"}}, "dias": [{"dia": 0, "adelanta": true, "meses": []}, {"dia": 1, "adelanta": false, "meses": []}, {"dia": 5, "adelanta": true, "meses": []}, {"dia": 10, "adelanta": false, "meses": []}, {"dia": 20, "adelanta": true, "meses": []}, {"dia": 25, "adelanta": true, "meses": []}]};</script><script>
 (function(){
   var titles={inicio:'Inicio',correo:'Correo',contabilidad:'Contabilidad',datos:'Datos',calendario:'Calendario',informes:'Informes',actividad:'Actividad',estado:'Estado'};
   var navBtns=Array.prototype.slice.call(document.querySelectorAll('.nav button'));
@@ -2511,16 +2511,29 @@ body{font-weight:300}
     for(var i=0;i<13;i++){
       var base=new Date(2026,11+i,1);
       var anio=base.getFullYear(),mes=base.getMonth()+1;
-      [1,25].forEach(function(tipo){
-        var nominal=new Date(anio,mes-1,tipo);
+      // Que dias tienen envio lo dice el REGISTRO del agente. Antes
+      // ponia `[1,25]`: con el registro de ATC acierta, y con cualquier
+      // otro el calendario pintaba «sin envios» el mismo dia que la
+      // portada daba como proximo envio.
+      var DIAS_ENVIO=(A.dias&&A.dias.length)?A.dias:[
+        {dia:1,adelanta:false,meses:[]},{dia:25,adelanta:true,meses:[]}];
+      DIAS_ENVIO.forEach(function(cual){
+        if(cual.meses&&cual.meses.length&&cual.meses.indexOf(mes)<0){return;}
+        // `dia` 0 es fin de mes: el dia 0 del mes siguiente es el ultimo
+        // de este, y asi no hay que saber cuantos tiene ni si es bisiesto.
+        var nominal=cual.dia===0
+          ? new Date(anio,mes,0)
+          : new Date(anio,mes-1,cual.dia);
+        if(nominal.getMonth()!==mes-1){return;}
         var fecha=new Date(nominal);
         while(!esLaborable(fecha)){
-          fecha.setDate(fecha.getDate()+(tipo===1?1:-1));
+          fecha.setDate(fecha.getDate()+(cual.adelanta?-1:1));
         }
         var envio={
-          tipo:tipo,nominal:nominal,fecha:fecha,mes:mes,anio:anio,
-          trimestre:tipo===1&&!!TRIMESTRE[mes],
-          semestre:tipo===1&&(mes===1||mes===7)
+          tipo:nominal.getDate(),nominal:nominal,fecha:fecha,mes:mes,
+          anio:anio,adelanta:cual.adelanta,dia:cual.dia,
+          trimestre:cual.dia===1&&!!TRIMESTRE[mes],
+          semestre:cual.dia===1&&(mes===1||mes===7)
         };
         envios.push(envio);
         porFecha[clave(fecha)]=envio;
@@ -2541,7 +2554,7 @@ body{font-weight:300}
       var k=clave(d),envio=porFecha[k],extra=EXTRA[k];
       if(envio){
         var pasado=envio.fecha<HOY;
-        var reales=(A.tareas||{})[envio.tipo];
+        var reales=(A.tareas||{})[envio.dia];
         var items=reales&&reales.length
           ? reales.map(function(x){return {text:x};})
           : (envio.tipo===1
@@ -2557,7 +2570,7 @@ body{font-weight:300}
             ? 'Semestral: revisión del segundo semestre y cierre de año.'
             : 'Semestral: revisión y cierre del primer semestre.',cls:'sem'});
         }
-        var tags=[{text:'Envío del día '+envio.tipo,cls:envio.tipo===1?'st-violet':'st-mint'}];
+        var tags=[{text:'Envío del día '+envio.tipo,cls:envio.dia===1?'st-violet':'st-mint'}];
         if(envio.trimestre){tags.push({text:'Trimestre',cls:'st-amber'});}
         if(envio.semestre){tags.push({text:'Semestral',cls:'st-grey'});}
         if(pasado){tags.push({text:'Hecho',cls:'st-grey'});}
@@ -2570,7 +2583,7 @@ body{font-weight:300}
             ? 'es festivo ('+festivo+')'
             : 'cae en '+DIAS[envio.nominal.getDay()];
           nota='El día '+envio.tipo+' de '+MESES[envio.mes-1]+' '+motivo+', así que '
-            +(envio.tipo===1?'pasa al siguiente día laborable.':'se adelanta al laborable anterior.');
+            +(envio.adelanta?'se adelanta al laborable anterior.':'pasa al siguiente día laborable.');
         }
         if(pasado){nota+=' Ya salió.';}
         return {titulo:fechaLarga(d),desde:'Sabela · Correo',tags:tags,items:items,nota:nota};
@@ -2709,7 +2722,7 @@ body{font-weight:300}
           if(festivo&&!envio){btn.classList.add('holiday');}
           if(k===clave(HOY)){btn.classList.add('today');}
           if(envio){
-            btn.classList.add(envio.tipo===1?'send1':'send25');
+            btn.classList.add(envio.dia===1?'send1':'send25');
             if(envio.fecha<HOY){btn.classList.add('past');}
           }
           var num=document.createElement('span');
