@@ -1168,7 +1168,7 @@ body{font-weight:300}
           <img src="estatico/gata-dormida.png" alt="">
           <span class="sprite-tag" aria-hidden="true">Gata de datos · Datos</span>
         </button>
-        <button class="badge badge-sabela" id="badge-sabela" type="button" aria-haspopup="dialog" aria-controls="aviso-sheet" aria-label="1 aviso de Sabela: falta un documento, Factura de alquiler, de Ejemplo Asesoria Vigo Sc. Ver qué es y resolverlo">¡Falta un<br>documento!</button>
+        <button class="badge badge-sabela" id="badge-sabela" type="button" aria-haspopup="dialog" aria-controls="aviso-sheet" aria-label="1 aviso de Sabela: falta un documento, Factura de alquiler, de Ejemplo Asesoria Vigo SC. Ver qué es y resolverlo">¡Falta un<br>documento!</button>
         
       </div>
     </section>
@@ -1733,10 +1733,10 @@ body{font-weight:300}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </div>
-    <p>El correo para <strong>Ejemplo Asesoria Vigo Sc</strong> está pendiente porque falta un documento en su carpeta.</p>
+    <p>El correo para <strong>Ejemplo Asesoria Vigo SC</strong> está pendiente porque falta un documento en su carpeta.</p>
     <div class="aviso-detail">
       <div><span>Documento</span><b>Factura de alquiler</b></div>
-      <div><span>Cliente</span><b>Ejemplo Asesoria Vigo Sc</b></div>
+      <div><span>Cliente</span><b>Ejemplo Asesoria Vigo SC</b></div>
     </div>
     <p><span class="soft">«Ya está subido» no fuerza el envío: Sabela comprueba primero la carpeta y, solo si el documento está, activa Outlook y envía el correo pendiente. Si no está, no envía nada y el aviso se queda.</span></p>
     <p class="aviso-progress" id="aviso-progress" role="status" aria-live="polite" hidden></p>
@@ -1753,7 +1753,7 @@ body{font-weight:300}
         <p class="aviso-from">Sabela · Correo</p>
       </div>
     </div>
-    <p>Sabela ha comprobado la carpeta, ha encontrado la <strong>Factura de alquiler</strong> y ha enviado por Outlook el correo pendiente a <strong>Ejemplo Asesoria Vigo Sc</strong>. El aviso ya no está en la oficina.</p>
+    <p>Sabela ha comprobado la carpeta, ha encontrado la <strong>Factura de alquiler</strong> y ha enviado por Outlook el correo pendiente a <strong>Ejemplo Asesoria Vigo SC</strong>. El aviso ya no está en la oficina.</p>
     <div class="aviso-actions">
       <button class="aviso-resolve" id="aviso-ok" type="button">Vale</button>
     </div>
@@ -2015,7 +2015,7 @@ body{font-weight:300}
     if(/factura|proveedor|carlos|contabilidad/.test(t)){
       return proveedorGuardado
         ? 'Ya están las 3 facturas leídas y guardadas. La que estaba apartada ya tiene proveedor y está lista para A3.'
-        : 'Hoy se han leído 2 facturas. Una tercera, la 2026/184, está apartada porque no se ha podido identificar el proveedor. En Contabilidad se puede escribir y guardar en un momento.';
+        : 'Hoy se han leído 2 facturas. Una tercera está apartada porque no se ha podido identificar el proveedor. En Contabilidad se puede escribir y guardar en un momento.';
     }
     if(/pendiente|falta|hacer|hoy/.test(t)){
       if(!pendientes().length){return 'Hoy no hay nada pendiente. Todo está enviado, leído y al día.';}
