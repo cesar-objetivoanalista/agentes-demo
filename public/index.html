@@ -1276,7 +1276,7 @@ body{font-weight:300}
         <span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
         <div class="who">
           <div class="name">Sabela</div>
-          <p id="inicio-sabela-texto">1 correo espera un documento.</p>
+          <p id="inicio-sabela-texto">Falta un documento en la carpeta de Factura de alquiler de Ejemplo Asesoria Vigo SC; en cuanto esté, sale por Outlook.</p>
         </div>
         <span class="status st-amber" id="inicio-sabela-status">Esperando</span>
       </article>
@@ -1285,9 +1285,9 @@ body{font-weight:300}
         <span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span>
         <div class="who">
           <div class="name">Carlos</div>
-          <p id="inicio-carlos-texto">2 facturas leídas, 1 para revisar.</p>
+          <p id="inicio-carlos-texto">Nada todavía: el agente de Carlos no ha dejado parte hoy.</p>
         </div>
-        <span class="status st-amber" id="inicio-carlos-status">Por revisar</span>
+        <span class="status st-amber" id="inicio-carlos-status">Sin parte</span>
       </article>
 
       <article class="agent">
@@ -1329,32 +1329,7 @@ body{font-weight:300}
         <h2>Próximos envíos</h2>
         <span class="card-range">Sabela</span>
       </div>
-      <div class="rows">
-        <div class="row">
-          <span class="when"><b>24</b><span>dic · jue</span></span>
-          <div class="what">
-            <div class="name">Envío mensual</div>
-            <p>Sale solo, a primera hora.</p>
-          </div>
-          <span class="status st-violet">Programado</span>
-        </div>
-        <div class="row">
-          <span class="when"><b>15</b><span>dic · hoy</span></span>
-          <div class="what">
-            <div class="name" id="correo-espera-nombre">Un correo espera un documento</div>
-            <p id="correo-espera-texto">Está pendiente porque falta en la carpeta del cliente.</p>
-          </div>
-          <span class="status st-amber" id="correo-espera-status">Esperando</span>
-        </div>
-        <div class="row">
-          <span class="when"><b>28</b><span>dic · lun</span></span>
-          <div class="what">
-            <div class="name">Recordatorio de documentos</div>
-            <p>Solo a quien aún no lo haya enviado.</p>
-          </div>
-          <span class="status st-grey">Programado</span>
-        </div>
-      </div>
+      <div class="rows"><div class="row"><span class="when"><b>24</b><span>dic · jue</span></span><div class="what"><div class="name">Envio mensual del FLC, Factura de alquiler, Relacion mensual de vencimientos</div><p>Sale solo, a primera hora.</p></div><span class="status st-violet">Programado</span></div><div class="row"><span class="when"><b>4</b><span>ene · lun</span></span><div class="what"><div class="name">Listado de costes de conductores, Recordatorio mensual a autonomos, Recordatorio mensual a sociedades, Resumen de nominas</div><p>Sale solo, a primera hora.</p></div><span class="status st-violet">Programado</span></div></div>
     </section>
 
     <section class="alert aviso-alert" aria-label="Qué hay que hacer">
@@ -1372,11 +1347,11 @@ body{font-weight:300}
 
     <div class="stats three" aria-label="Resumen de contabilidad">
       <div class="stat read">
-        <div class="num" id="conta-leidas">2</div>
+        <div class="num" id="conta-leidas"><span class="sin-dato" title="Sin parte del agente">—</span></div>
         <div class="lab">Facturas leídas hoy</div>
       </div>
       <div class="stat wait" id="conta-apartadas-card">
-        <div class="num" id="conta-apartadas">1</div>
+        <div class="num" id="conta-apartadas">0</div>
         <div class="lab" id="conta-apartadas-lab">Apartada para revisar</div>
       </div>
       <div class="stat">
@@ -1473,7 +1448,7 @@ body{font-weight:300}
       </div>
       <div class="rows">
         <div class="row">
-          <span class="when"><b>12</b><span>dic · sáb</span></span>
+          <span class="when"><b>—</b><span></span></span>
           <div class="what">
             <div class="name">Último refresco</div>
             <p>Se trajeron los datos más recientes de A3.</p>
@@ -1481,7 +1456,7 @@ body{font-weight:300}
           <span class="status st-mint">Hecho</span>
         </div>
         <div class="row">
-          <span class="when"><b>22</b><span>dic · mar</span></span>
+          <span class="when"><b>—</b><span></span></span>
           <div class="what">
             <div class="name">Próximo refresco</div>
             <p>Se hace solo, sin tocar nada.</p>
@@ -1489,7 +1464,7 @@ body{font-weight:300}
           <span class="status st-grey">Programado</span>
         </div>
         <div class="row">
-          <span class="when"><b>4</b><span>correos</span></span>
+          <span class="when"><b><span class="sin-dato" title="Sin recuento">—</span></b><span>correos</span></span>
           <div class="what">
             <div class="name">Correos por revisar</div>
             <p>Hay 4 direcciones que conviene confirmar.</p>
@@ -1535,11 +1510,11 @@ body{font-weight:300}
   <section class="view" id="view-informes" aria-label="Informes" hidden>
     <div class="hello">
       <h1>Informes</h1>
-      <p>La semana de un vistazo: <strong class="week-total-label">43 envíos</strong> y todo en orden.</p>
+      <p>La semana de un vistazo: <strong class="week-total-label">0 envíos</strong> y todo en orden.</p>
     </div>
 
     <div class="stats" aria-label="Cifras de la semana">
-      <div class="stat read"><div class="num week-total-num">43</div><div class="lab">Envíos esta semana</div></div>
+      <div class="stat read"><div class="num week-total-num">0</div><div class="lab">Envíos esta semana</div></div>
       <div class="stat"><div class="num sent-today-num">0</div><div class="lab">Enviados hoy</div></div>
       <div class="stat wait wait-card"><div class="num wait-num">1</div><div class="lab">Esperando un documento</div></div>
       <div class="stat next"><div class="num">24 <small>dic</small></div><div class="lab">Próximo envío · jueves</div></div>
@@ -1550,16 +1525,8 @@ body{font-weight:300}
         <h2>Envíos por día</h2>
         <span class="card-range">Última semana</span>
       </div>
-      <div class="reports-main"><span class="num week-total-num">43</span><span class="lab">envíos en 7 días</span></div>
-      <div class="chart" role="img" aria-label="Envíos por día: miércoles 8, jueves 11, viernes 9, sábado 2, domingo 1, lunes 12 y hoy 0. Total de la semana: 43.">
-        <div class="day" aria-hidden="true"><span class="val">8</span><span class="track"><span class="fill" style="height:67%"></span></span><span class="dow">mié</span></div>
-        <div class="day" aria-hidden="true"><span class="val">11</span><span class="track"><span class="fill" style="height:92%"></span></span><span class="dow">jue</span></div>
-        <div class="day" aria-hidden="true"><span class="val">9</span><span class="track"><span class="fill" style="height:75%"></span></span><span class="dow">vie</span></div>
-        <div class="day" aria-hidden="true"><span class="val">2</span><span class="track"><span class="fill" style="height:17%"></span></span><span class="dow">sáb</span></div>
-        <div class="day" aria-hidden="true"><span class="val">1</span><span class="track"><span class="fill" style="height:8%"></span></span><span class="dow">dom</span></div>
-        <div class="day" aria-hidden="true"><span class="val">12</span><span class="track"><span class="fill" style="height:100%"></span></span><span class="dow">lun</span></div>
-        <div class="day today" aria-hidden="true"><span class="val today-val">0</span><span class="track"><span class="dot"></span></span><span class="dow">hoy</span></div>
-      </div>
+      <div class="reports-main"><span class="num week-total-num">0</span><span class="lab">envíos en 7 días</span></div>
+      <div class="chart" role="img" aria-label="Envíos por día: jue 0, vie 0, sáb 0, dom 0, lun 0, mar 0, hoy 0. Total de la semana: 0."><div class="day" aria-hidden="true"><span class="val">0</span><span class="track"><span class="dot"></span></span><span class="dow">jue</span></div><div class="day" aria-hidden="true"><span class="val">0</span><span class="track"><span class="dot"></span></span><span class="dow">vie</span></div><div class="day" aria-hidden="true"><span class="val">0</span><span class="track"><span class="dot"></span></span><span class="dow">sáb</span></div><div class="day" aria-hidden="true"><span class="val">0</span><span class="track"><span class="dot"></span></span><span class="dow">dom</span></div><div class="day" aria-hidden="true"><span class="val">0</span><span class="track"><span class="dot"></span></span><span class="dow">lun</span></div><div class="day" aria-hidden="true"><span class="val">0</span><span class="track"><span class="dot"></span></span><span class="dow">mar</span></div><div class="day today" aria-hidden="true"><span class="val today-val">0</span><span class="track"><span class="dot"></span></span><span class="dow">hoy</span></div></div>
       <div class="reports-foot">
         <span class="ring" role="img" aria-label="Facturas leídas: 2 de 3">
           <svg viewBox="0 0 64 64" aria-hidden="true"><circle class="ring-bg" cx="32" cy="32" r="26"/><circle class="ring-val" cx="32" cy="32" r="26"/></svg>
@@ -1579,8 +1546,8 @@ body{font-weight:300}
       </div>
       <div class="rows breakdown">
         <div class="row">
-          <span class="when"><b class="week-total-num">43</b><span>envíos</span></span>
-          <div class="what"><div class="name">Sabela · Correo</div><p id="informes-sabela-texto">1 correo espera un documento; el envío del jueves 24 sigue programado.</p></div>
+          <span class="when"><b class="week-total-num">0</b><span>envíos</span></span>
+          <div class="what"><div class="name">Sabela · Correo</div><p id="informes-sabela-texto">Falta un documento en la carpeta de Factura de alquiler de Ejemplo Asesoria Vigo SC; en cuanto esté, sale por Outlook. El envío del jueves 24 sigue programado.</p></div>
           <span class="status st-amber" id="informes-sabela-status">Esperando</span>
         </div>
         <div class="row">
@@ -1589,8 +1556,8 @@ body{font-weight:300}
           <span class="status st-grey">Vigilando</span>
         </div>
         <div class="row">
-          <span class="when"><b>128</b><span>empresas</span></span>
-          <div class="what"><div class="name">Datos de A3</div><p>Al día desde el sábado; próximo refresco el martes 22. Quedan 4 correos por revisar.</p></div>
+          <span class="when"><b><span class="sin-dato" title="Sin recuento">—</span></b><span>empresas</span></span>
+          <div class="what"><div class="name">Datos de A3</div><p>El próximo refresco se hace solo. No hay recuento de correos pendientes.</p></div>
           <span class="status st-mint">Al día</span>
         </div>
       </div>
@@ -1614,47 +1581,7 @@ body{font-weight:300}
         <button class="filter-chip" type="button" data-filter="facturas" aria-pressed="false">Facturas</button>
         <button class="filter-chip" type="button" data-filter="datos" aria-pressed="false">Datos</button>
       </div>
-      <div class="timeline" id="timeline">
-        <p class="tl-group" data-group>Hoy · martes 15</p>
-        <div class="tl-row" data-kind="facturas">
-          <span class="tl-icon mint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg></span>
-          <div class="what"><div class="name">Carlos leyó 2 facturas</div><p>Quedaron guardadas y listas. Una tercera quedó apartada para revisar el proveedor.</p></div>
-          <span class="tl-time">09:12</span>
-        </div>
-        <div class="tl-row" data-kind="correo">
-          <span class="tl-icon amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
-          <div class="what"><div class="name" id="actividad-sabela-nombre">Sabela dejó un correo pendiente</div><p id="actividad-sabela-texto">Falta un documento en la carpeta del cliente; en cuanto esté, lo envía por Outlook.</p></div>
-          <span class="tl-time" id="actividad-sabela-hora">08:40</span>
-        </div>
-        <div class="tl-row" data-kind="datos">
-          <span class="tl-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-          <div class="what"><div class="name">Todo en orden al empezar el día</div><p>Sin envíos y sin avisos. Los datos siguen al día.</p></div>
-          <span class="tl-time">08:00</span>
-        </div>
-        <p class="tl-group" data-group>Ayer · lunes 14</p>
-        <div class="tl-row" data-kind="correo">
-          <span class="tl-icon mint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></span>
-          <div class="what"><div class="name">Salieron 12 envíos</div><p>El día con más correo de la semana, y todo salió a su hora.</p></div>
-          <span class="tl-time">ayer</span>
-        </div>
-        <div class="tl-row" data-kind="facturas">
-          <span class="tl-icon mint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span>
-          <div class="what"><div class="name">Carlos leyó una factura más</div><p>La de 92,75&nbsp;€, guardada sin tener que tocar nada.</p></div>
-          <span class="tl-time">ayer</span>
-        </div>
-        <p class="tl-group" data-group>Esta semana</p>
-        <div class="tl-row" data-kind="datos">
-          <span class="tl-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span>
-          <div class="what"><div class="name">Los datos se pusieron al día</div><p>128 empresas actualizadas el sábado. El próximo refresco es el martes 22.</p></div>
-          <span class="tl-time">sáb 12</span>
-        </div>
-        <div class="tl-row" data-kind="correo">
-          <span class="tl-icon mint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></span>
-          <div class="what"><div class="name" id="actividad-semana-nombre">43 envíos en la semana</div><p>Sin que nadie tuviera que acordarse de ninguno.</p></div>
-          <span class="tl-time">semana</span>
-        </div>
-        <p class="tl-empty" id="tl-empty" hidden>Nada por aquí en este apartado. Todo tranquilo.</p>
-      </div>
+      <div class="timeline" id="timeline"><p class="tl-group" data-group>Hoy · miércoles 16</p><div class="tl-row" data-kind="correo"><span class="tl-icon mint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><div class="what"><div class="name">Se preparó un borrador</div><p>Factura de alquiler, de Ejemplo Panaderia Mino SL.</p></div><span class="tl-time">10:02</span></div><div class="tl-row" data-kind="correo"><span class="tl-icon amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><div class="what"><div class="name">Uno no salió</div><p>faltan adjuntos: EJEMPLO_ASESORIA_VIGO_SC/alquileres/ (vacia)</p></div><span class="tl-time">10:02</span></div><div class="tl-row" data-kind="correo"><span class="tl-icon mint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><div class="what"><div class="name">Se prepararon 3 borradores</div><p>Recordatorio mensual a sociedades.</p></div><span class="tl-time">10:02</span></div><p hidden class="tl-empty" id="tl-empty">Nada todavía por aquí. En cuanto el agente envíe algo o lea una factura, aparece.</p></div>
     </section>
   </section>
 
@@ -1677,7 +1604,7 @@ body{font-weight:300}
           <div class="who"><div class="name">Sabela</div><p class="role">Correo y envíos</p></div>
           <span class="status st-amber" id="estado-sabela-status">Esperando</span>
         </div>
-        <p class="estado-frase" id="estado-sabela-frase">Un correo está pendiente: falta un documento en la carpeta del cliente. El envío del jueves 24 sigue programado.</p>
+        <p class="estado-frase" id="estado-sabela-frase">Falta un documento en la carpeta de Factura de alquiler de Ejemplo Asesoria Vigo SC; en cuanto esté, sale por Outlook. El envío del jueves 24 sigue programado.</p>
         <div class="estado-meta">
           <div><span>Última señal</span><b class="signal amber" id="estado-sabela-senal"><i></i>Hoy, 08:40</b></div>
           <div><span>Próximo paso</span><b>Envío · jueves 24</b></div>
@@ -1688,11 +1615,11 @@ body{font-weight:300}
         <div class="estado-top">
           <span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span>
           <div class="who"><div class="name">Carlos</div><p class="role">Facturas</p></div>
-          <span class="status st-grey">Vigilando</span>
+          <span class="status st-grey">terminado_hoy</span>
         </div>
-        <p class="estado-frase estado-carlos">Hoy leyó 2 facturas y apartó una para que se revise el proveedor.</p>
+        <p class="estado-frase estado-carlos">Ha mirado el buzon y ha leido lo que ha entrado</p>
         <div class="estado-meta">
-          <div><span>Última señal</span><b class="signal"><i></i>Hoy, 09:12</b></div>
+          <div><span>Última señal</span><b class="signal"><i></i>Hoy · miércoles 16, 10:02</b></div>
           <div><span>Próximo paso</span><b>Cuando llegue otra factura</b></div>
         </div>
       </article>
@@ -1701,12 +1628,12 @@ body{font-weight:300}
         <div class="estado-top">
           <span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span>
           <div class="who"><div class="name">Datos de A3</div><p class="role">Base de clientes</p></div>
-          <span class="status st-mint">Al día</span>
+          <span class="status st-grey">vigilando</span>
         </div>
-        <p class="estado-frase">128 empresas al día. Quedan 4 correos por confirmar, sin prisa.</p>
+        <p class="estado-frase">Al dia: lo descargado se refresco hace menos de 8 dias</p>
         <div class="estado-meta">
-          <div><span>Última señal</span><b class="signal"><i></i>Sábado 12</b></div>
-          <div><span>Próximo paso</span><b>Refresco · martes 22</b></div>
+          <div><span>Última señal</span><b class="signal"><i></i>Hoy · miércoles 16, 10:02</b></div>
+          <div><span>Próximo paso</span><b>Refrescar la base</b></div>
         </div>
       </article>
 
@@ -1841,7 +1768,7 @@ body{font-weight:300}
   <button type="button" id="collapse" aria-label="Colapsar menú" aria-expanded="true" title="Colapsar menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/></svg><span class="nav-label" id="collapse-label">Colapsar</span></button>
 </nav>
 
-<script>window.ATC={"hoy": [2026, 12, 16], "tareas": {"1": ["Listado de costes de conductores", "Recordatorio mensual a autónomos", "Recordatorio mensual a sociedades", "Resumen de nóminas"], "25": ["Envío mensual del FLC", "Envío semestral del FLC", "Factura de alquiler", "Relacion mensual de vencimientos"]}, "festivos": {"2026-12-25": "Natividad del Señor", "2027-01-01": "Ano Nuevo", "2027-01-06": "Epifania del Senor", "2027-03-19": "San Xose (autonomico)", "2027-03-25": "Jueves Santo", "2027-03-26": "Viernes Santo", "2027-05-01": "Fiesta del Trabajo", "2027-05-17": "Día das Letras Galegas (autonomico)", "2027-10-12": "Fiesta Nacional de España", "2027-11-01": "Todos los Santos", "2027-12-06": "Día de la Constitución", "2027-12-08": "Inmaculada Concepción", "2027-12-25": "Natividad del Señor"}, "avisos": {"sabela": {"cliente": "EJEMPLO_ASESORIA_VIGO_SC", "tarea": "Factura de alquiler"}}, "dias": [{"dia": 1, "adelanta": false, "meses": []}, {"dia": 25, "adelanta": true, "meses": []}], "demo": true};</script><script>
+<script>window.ATC={"hoy": [2026, 12, 16], "tareas": {"1": ["Listado de costes de conductores", "Recordatorio mensual a autónomos", "Recordatorio mensual a sociedades", "Resumen de nóminas"], "25": ["Envío mensual del FLC", "Envío semestral del FLC", "Factura de alquiler", "Relacion mensual de vencimientos"]}, "festivos": {"2026-12-25": "Natividad del Señor", "2027-01-01": "Ano Nuevo", "2027-01-06": "Epifania del Senor", "2027-03-19": "San Xose (autonomico)", "2027-03-25": "Jueves Santo", "2027-03-26": "Viernes Santo", "2027-05-01": "Fiesta del Trabajo", "2027-05-17": "Día das Letras Galegas (autonomico)", "2027-10-12": "Fiesta Nacional de España", "2027-11-01": "Todos los Santos", "2027-12-06": "Día de la Constitución", "2027-12-08": "Inmaculada Concepción", "2027-12-25": "Natividad del Señor"}, "avisos": {"sabela": {"cliente": "EJEMPLO_ASESORIA_VIGO_SC", "tarea": "Factura de alquiler"}}, "dias": [{"dia": 1, "adelanta": false, "meses": []}, {"dia": 25, "adelanta": true, "meses": []}], "demo": true, "extra": {"2026-12-16": {"lab": "hoy", "desde": "Hoy", "tag": "Hoy", "cls": "st-violet", "items": []}}};</script><script>
 (function(){
   var titles={inicio:'Inicio',correo:'Correo',contabilidad:'Contabilidad',datos:'Datos',calendario:'Calendario',informes:'Informes',actividad:'Actividad',estado:'Estado'};
   var navBtns=Array.prototype.slice.call(document.querySelectorAll('.nav button'));
@@ -2028,61 +1955,20 @@ body{font-weight:300}
             : 'revisa la factura apartada de Carlos e identifica el proveedor para que quede lista para A3.');
     }
   }
+  // LA REFERENCIA CONTESTABA SOLA, Y CON CIFRAS INVENTADAS: un
+  // recuento de empresas, un total de envios de la semana y una fecha
+  // de refresco, ninguno de los tres contado por nadie.
+  // Servia para ensenar el HTML suelto, y es lo peor que puede haber en
+  // esta pantalla: un agente que responde con datos que no ha mirado se
+  // lee exactamente igual que uno que si. Quien pregunta no tiene forma
+  // de distinguirlos (demostracion, 16/12/2026).
+  //
+  // Ahora, sin servidor detras, dice que no puede contestar. Quien
+  // contesta de verdad es `/api/chat`, que lee el libro.
   function respuestaPrincipal(q){
-    var t=q.toLowerCase();
-    if(/salido hoy|ha salido|salieron hoy/.test(t)){
-      return documentoResuelto
-        ? 'Hoy ha salido 1 correo: el que estaba esperando un documento. Además, se han leído '+(proveedorGuardado?'3':'2')+' facturas y los datos están al día.'
-        : 'Hoy todavía no ha salido ningún correo. Hay 1 pendiente, esperando un documento, y se han leído '+(proveedorGuardado?'3':'2')+' facturas.';
-    }
-    if(/quedan por enviar|queda por enviar|por enviar/.test(t)){
-      return documentoResuelto
-        ? 'Hoy no queda ningún correo por enviar. El próximo envío programado sale el jueves 24 de diciembre, a primera hora.'
-        : 'Queda 1 correo por enviar: está esperando un documento. Aparte, el próximo envío programado sale el jueves 24 de diciembre, a primera hora.';
-    }
-    if(/tareas|este mes.*(hay|queda|viene)|qué hay este mes/.test(t)){
-      var pendientes=[];
-      if(!documentoResuelto){pendientes.push('que llegue el documento del correo pendiente');}
-      if(!proveedorGuardado){pendientes.push('revisar el proveedor de una factura');}
-      return 'Este mes queda el refresco de datos del martes 22, el envío del jueves 24 y el recordatorio del lunes 28. El envío del día 1 de enero pasa al lunes 4, porque el 1 es festivo. Todo sale solo.'
-        +(pendientes.length?' Solo hace falta '+pendientes.join(' y ')+'.':' Y no hay nada pendiente de vuestra parte.');
-    }
-    if(/se ha hecho|hecho este mes|este mes/.test(t)){
-      return 'Este mes los datos se pusieron al día el sábado 12, con 128 empresas. En la última semana han salido '+(documentoResuelto?'44':'43')+' envíos y hoy se han leído '+(proveedorGuardado?'3':'2')+' facturas.'
-        +(pendientes().length?' Queda pendiente: '+(pendientes().length===2?'un correo esperando un documento y una factura por revisar.':pendientes()[0]==='documento'?'un correo esperando un documento.':'una factura por revisar.'):' No queda nada pendiente.');
-    }
-    if(/factura|proveedor|carlos|contabilidad/.test(t)){
-      return proveedorGuardado
-        ? 'Ya están las 3 facturas leídas y guardadas. La que estaba apartada ya tiene proveedor y está lista para A3.'
-        : 'Hoy se han leído 2 facturas. Una tercera está apartada porque no se ha podido identificar el proveedor. En Contabilidad se puede escribir y guardar en un momento.';
-    }
-    if(/pendiente|falta|hacer|hoy/.test(t)){
-      if(!pendientes().length){return 'Hoy no hay nada pendiente. Todo está enviado, leído y al día.';}
-      return 'Hoy hay '+frasePendientes()+'.'
-        +(!documentoResuelto?' Cuando el documento esté en la carpeta del cliente, toca «Ya está subido» en el aviso de Sabela y ella lo comprueba antes de enviarlo por Outlook.':'')
-        +(!proveedorGuardado?' La factura apartada se resuelve en Contabilidad, escribiendo el proveedor.':'');
-    }
-    if(/cu[aá]ndo|env[ií]o|correo|sabela|sale|saldr/.test(t)){
-      return documentoResuelto
-        ? 'El correo que estaba pendiente ya salió hoy. El próximo envío programado es el jueves 24 de diciembre, a primera hora: es el del día 25, adelantado porque el 25 es Navidad.'
-        : 'El próximo envío sale el jueves 24 de diciembre, a primera hora. Es el del día 25, adelantado porque el 25 es Navidad. El siguiente, el del 1 de enero, pasa al lunes 4 porque el 1 es festivo.';
-    }
-    if(/dato|a3|cliente|empresa|refresco/.test(t)){
-      return 'La base de clientes está al día: 128 empresas, refrescada el sábado 12. El próximo refresco es el martes 22 y quedan 4 correos por confirmar.';
-    }
-    if(/calendario|fecha|festivo|navidad|enero/.test(t)){
-      return 'Los envíos salen el día 1 y el 25 de cada mes. El del día 1 pasa al siguiente día laborable y el del 25 se adelanta al laborable anterior: por eso el de Navidad sale el jueves 24 y el de Año Nuevo, el lunes 4 de enero. En enero, abril, julio y octubre va además el recordatorio de trimestre, y en enero y julio, el semestral.';
-    }
-    if(/estado|agente|funciona|bien|todo/.test(t)){
-      return pendientes().length
-        ? 'Todo funciona. Hoy hay '+frasePendientes()+'. Los datos están al día y yo estoy aquí para lo que necesites.'
-        : 'Todo funciona y no queda nada pendiente. Los datos están al día y yo estoy aquí para lo que necesites.';
-    }
-    if(/hola|buenas/.test(t)){return 'Hola, ATC. ¿Qué quieres saber? Puedo contarte el correo, las facturas o los datos.';}
-    if(/gracias/.test(t)){return 'De nada. Aquí sigo, vigilando que todo salga solo.';}
-    return 'Eso te lo puedo mirar, pero de momento te cuento lo de hoy: '+(pendientes().length?'hay '+frasePendientes():'no hay nada pendiente')+', '
-      +(documentoResuelto?'ya salió 1 correo, ':'')
-      +'hay '+(proveedorGuardado?'3':'2')+' facturas leídas y los datos están al día. Pregúntame por el correo, las facturas o los datos y te lo detallo.';
+    return 'Ahora mismo no puedo contestar: esto es una copia de la '
+      + 'pantalla y no tengo detrás ni el libro de envíos ni las '
+      + 'carpetas. En el panel de la asesoría sí contesto.';
   }
   function montarChat(card){
     var log=card.querySelector('.chat-log');
@@ -2223,6 +2109,7 @@ body{font-weight:300}
   }
   var avisoEnviando=false;
   function closeAviso(){
+    if(hayQueRecargar){location.reload();return;}
     if(avisoEnviando){return;}
     if(!avisoSheet||avisoSheet.hidden){return;}
     avisoSheet.classList.remove('open');
@@ -2241,39 +2128,31 @@ body{font-weight:300}
   }
   function completarEnvio(){
     documentoResuelto=true;
+    hayQueRecargar=true;
     if(badgeSabela){badgeSabela.hidden=true;}
-    document.querySelectorAll('.wait-num').forEach(function(el){el.textContent='0';});
     document.querySelectorAll('.wait-card').forEach(function(el){
       el.classList.remove('wait');
       el.classList.add('done');
     });
-    document.querySelectorAll('.sent-today-num').forEach(function(el){el.textContent='1';});
-    document.querySelectorAll('.week-total-num').forEach(function(el){el.textContent='44';});
-    document.querySelectorAll('.week-total-label').forEach(function(el){el.textContent='44 envíos';});
-    document.querySelectorAll('.today-val').forEach(function(el){el.textContent='1';});
-    document.querySelectorAll('.chart').forEach(function(el){
-      el.setAttribute('aria-label','Envíos por día: miércoles 8, jueves 11, viernes 9, sábado 2, domingo 1, lunes 12 y hoy 1. Total de la semana: 44.');
+    // AQUI NO SE TOCA NINGUNA CIFRA. La referencia escribia a mano
+    // el total de hoy, el de la semana y una grafica entera
+    // con las barras de cada dia: numeros que el navegador no puede
+    // saber, porque quien lleva la cuenta es el libro. Se quedan como
+    // estaban -que es lo ultimo cierto que se supo- y `closeAviso`
+    // recarga la pagina, con lo que vuelven a salir del servidor.
+    // Las que SI se pueden decir sin contar nada son las de este
+    // aviso: ya no espera, asi que baja uno.
+    document.querySelectorAll('.wait-num').forEach(function(el){
+      var n=parseInt(el.textContent,10);
+      if(!isNaN(n)&&n>0){el.textContent=String(n-1);}
     });
-    document.querySelectorAll('.day.today .track').forEach(function(track){
-      track.innerHTML='';
-      var fill=document.createElement('span');
-      fill.className='fill';
-      fill.style.height='8%';
-      track.appendChild(fill);
-    });
-    setText('inicio-sabela-texto','Correo pendiente enviado hoy.');
+    setText('inicio-sabela-texto','Correo pendiente enviado. Un momento, que vuelvo a contar.');
     setStatus('inicio-sabela-status','Enviado','st-mint');
     setText('correo-espera-nombre','Correo pendiente enviado');
-    setText('correo-espera-texto','Sabela comprobó la carpeta y lo envió por Outlook.');
+    setText('correo-espera-texto','Comprobó la carpeta y lo envió por Outlook.');
     setStatus('correo-espera-status','Enviado','st-mint');
-    setText('informes-sabela-texto','Correo pendiente enviado hoy; el envío del jueves 24 sigue programado.');
     setStatus('informes-sabela-status','Enviado','st-mint');
-    setText('actividad-sabela-nombre','Sabela envió el correo pendiente');
-    setText('actividad-sabela-texto','Comprobó la carpeta, encontró el documento y lo envió por Outlook.');
-    setText('actividad-sabela-hora','ahora');
-    setText('actividad-semana-nombre','44 envíos en la semana');
     setStatus('estado-sabela-status','Enviado','st-mint');
-    setText('estado-sabela-frase','Comprobó la carpeta, encontró el documento y envió el correo pendiente por Outlook. El envío del jueves 24 sigue programado.');
     var senal=document.getElementById('estado-sabela-senal');
     if(senal){senal.classList.remove('amber');}
     actualizarPendientes();
@@ -2353,6 +2232,9 @@ body{font-weight:300}
       });
     });
   }
+  // Cuando el agente ha hecho algo de verdad, las cifras de la pagina
+  // se han quedado viejas. No se adivinan: se le vuelven a pedir.
+  var hayQueRecargar=false;
   var avisoClose=document.getElementById('aviso-close');
   var avisoLater=document.getElementById('aviso-later');
   var avisoResolve=document.getElementById('aviso-resolve');
@@ -2521,16 +2403,15 @@ body{font-weight:300}
       '2027-12-06':'Constitución','2027-12-08':'Inmaculada','2027-12-25':'Navidad'
     };
       if(A.festivos){FESTIVOS=A.festivos;}
-    var EXTRA={
-      '2026-12-12':{lab:'datos',desde:'Datos de A3',tag:'Refresco de datos',cls:'st-grey',
-        items:['La base de clientes se puso al día: 128 empresas.']},
-      '2026-12-15':{lab:'hoy',desde:'Hoy',tag:'Hoy',cls:'st-violet',
-        items:['Sin envío programado hoy.','El próximo sale el jueves 24 de diciembre.']},
-      '2026-12-22':{lab:'datos',desde:'Datos de A3',tag:'Refresco de datos',cls:'st-grey',
-        items:['La base de clientes se pone al día sola, sin tocar nada.']},
-      '2026-12-28':{lab:'aviso',desde:'Sabela · Correo',tag:'Recordatorio',cls:'st-grey',
-        items:['Recordatorio de documentos, solo a quien aún no lo haya enviado.']}
-    };
+    // LO QUE EL CALENDARIO MARCA APARTE DE LOS ENVIOS. La referencia
+    // traia cuatro fechas escritas a mano -un refresco el 12 con 128
+    // empresas, otro el 22, y un recordatorio el 28 que no existe en
+    // el registro de ATC-. Un calendario que afirma una fecha que
+    // nadie programo es peor que uno vacio: se mira justamente para
+    // saber que va a pasar. Ahora lo pone el servidor en
+    // `window.ATC.extra`, del tablon del agente de datos, y si no hay
+    // parte no se marca nada (demostracion, 16/12/2026).
+    var EXTRA=(window.ATC&&window.ATC.extra)||{};
     function clave(d){
       return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
     }
