@@ -1196,7 +1196,7 @@ body{font-weight:300}
   <section class="view" id="view-inicio" aria-label="Inicio">
     <div class="hello">
       <h1>Hola, <img class="hello-logo" src="estatico/logo-atc.svg" alt="ATC"></h1>
-      <p id="inicio-pendiente">Hoy hay <strong>dos cosas pendientes</strong>: falta un documento y hay una factura por revisar.</p>
+      <p id="inicio-pendiente">Hoy hay <strong>dos cosas pendientes</strong>: falta un documento y 3 facturas por revisar.</p>
     </div>
 
     <section class="office" aria-label="La oficina ahora">
@@ -1218,7 +1218,7 @@ body{font-weight:300}
           <span class="sprite-tag" aria-hidden="true">Gata de datos · Datos</span>
         </button>
         <button class="badge badge-sabela" id="badge-sabela" type="button" aria-haspopup="dialog" aria-controls="aviso-sheet" aria-label="1 aviso de Sabela: falta un documento, Factura de alquiler, de Ejemplo Asesoria Vigo SC. Ver qué es y resolverlo">¡Falta un<br>documento!</button>
-        <button class="badge badge-carlos" id="badge-carlos" type="button" aria-label="1 aviso de Carlos: revisar una factura. Ir a Contabilidad, a la factura apartada">Revisar una<br>factura</button>
+        <button class="badge badge-carlos" id="badge-carlos" type="button" aria-label="1 aviso de Carlos: revisar una factura. Ir a Contabilidad, a la factura apartada">Revisar 3<br>facturas</button>
       </div>
     </section>
 
@@ -1285,7 +1285,7 @@ body{font-weight:300}
         <span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span>
         <div class="who">
           <div class="name">Carlos</div>
-          <p id="inicio-carlos-texto">3 facturas leídas, 1 para revisar.</p>
+          <p id="inicio-carlos-texto">3 facturas leídas, 3 para revisar.</p>
         </div>
         <span class="status st-amber" id="inicio-carlos-status">Por revisar</span>
       </article>
@@ -1342,7 +1342,7 @@ body{font-weight:300}
   <section class="view" id="view-contabilidad" aria-label="Contabilidad" hidden>
     <div class="hello">
       <h1>Contabilidad</h1>
-      <p id="conta-sub">Hoy se han leído <strong>3 facturas</strong>. Una está apartada para revisar.</p>
+      <p id="conta-sub">Hoy se han leído <strong>3 facturas</strong>. 3 están apartadas para revisar.</p>
     </div>
 
     <div class="stats three" aria-label="Resumen de contabilidad">
@@ -1351,7 +1351,7 @@ body{font-weight:300}
         <div class="lab">Facturas leídas hoy</div>
       </div>
       <div class="stat wait" id="conta-apartadas-card">
-        <div class="num" id="conta-apartadas">1</div>
+        <div class="num" id="conta-apartadas">3</div>
         <div class="lab" id="conta-apartadas-lab">Apartada para revisar</div>
       </div>
       <div class="stat">
@@ -1365,7 +1365,40 @@ body{font-weight:300}
         <h2>Últimas facturas</h2>
         <span class="card-range">Carlos</span>
       </div>
-      <div class="rows" id="lista-apartadas"><p class="tl-empty">Ninguna factura apartada. Las que el agente leyó están abajo, en la hoja.</p></div>
+      <div class="rows" id="lista-apartadas">
+        <div class="row row-pending" id="factura-apartada">
+          <div class="row-main">
+            <span class="when"><b>15</b><span>dic · hoy</span></span>
+            <div class="what">
+              <div class="name">Factura 8821</div>
+              <p id="factura-apartada-desc">Proveedor pendiente de identificar.</p>
+            </div>
+            <span class="amount">1452,33&nbsp;€</span>
+            <span class="status st-amber" id="factura-apartada-status">Apartada</span>
+          </div>
+          <form class="provider-form" id="provider-form" novalidate>
+            <label for="provider-input">Proveedor</label>
+            <div class="provider-controls">
+              <input id="provider-input" name="proveedor" type="text" placeholder="Nombre del proveedor" autocomplete="organization" autocapitalize="words">
+              <button class="provider-save" type="submit">Guardar</button>
+            </div>
+            <p class="provider-error" id="provider-error" role="alert" hidden>Escribe el nombre del proveedor para guardarlo.</p>
+          </form>
+          <div class="provider-done" id="provider-done" aria-live="polite" hidden>
+            <p class="provider-confirm">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/></svg>
+              Guardado. Ya está lista para A3.
+            </p>
+            <div class="json-block">
+              <div class="json-head">
+                <span>Registro actualizado</span>
+                <button class="provider-edit" id="provider-edit" type="button">Editar proveedor</button>
+              </div>
+              <pre id="provider-json" aria-label="Registro de la factura en JSON"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="card" aria-label="La hoja de Carlos">
@@ -1548,7 +1581,7 @@ body{font-weight:300}
         <button class="filter-chip" type="button" data-filter="facturas" aria-pressed="false">Facturas</button>
         <button class="filter-chip" type="button" data-filter="datos" aria-pressed="false">Datos</button>
       </div>
-      <div class="timeline" id="timeline"><p class="tl-group" data-group>Hoy · miércoles 16</p><div class="tl-row" data-kind="correo"><span class="tl-icon mint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><div class="what"><div class="name">Se preparó un borrador</div><p>Factura de alquiler, de Ejemplo Panaderia Mino SL.</p></div><span class="tl-time">10:25</span></div><div class="tl-row" data-kind="correo"><span class="tl-icon amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><div class="what"><div class="name">Uno no salió</div><p>faltan adjuntos: EJEMPLO_ASESORIA_VIGO_SC/alquileres/ (vacia)</p></div><span class="tl-time">10:25</span></div><div class="tl-row" data-kind="correo"><span class="tl-icon mint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><div class="what"><div class="name">Se prepararon 3 borradores</div><p>Recordatorio mensual a sociedades.</p></div><span class="tl-time">10:25</span></div><p hidden class="tl-empty" id="tl-empty">Nada todavía por aquí. En cuanto el agente envíe algo o lea una factura, aparece.</p></div>
+      <div class="timeline" id="timeline"><p class="tl-group" data-group>Hoy · miércoles 16</p><div class="tl-row" data-kind="correo"><span class="tl-icon mint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><div class="what"><div class="name">Se preparó un borrador</div><p>Factura de alquiler, de Ejemplo Panaderia Mino SL.</p></div><span class="tl-time">10:41</span></div><div class="tl-row" data-kind="correo"><span class="tl-icon amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><div class="what"><div class="name">Uno no salió</div><p>faltan adjuntos: EJEMPLO_ASESORIA_VIGO_SC/alquileres/ (vacia)</p></div><span class="tl-time">10:41</span></div><div class="tl-row" data-kind="correo"><span class="tl-icon mint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><div class="what"><div class="name">Se prepararon 3 borradores</div><p>Recordatorio mensual a sociedades.</p></div><span class="tl-time">10:41</span></div><p hidden class="tl-empty" id="tl-empty">Nada todavía por aquí. En cuanto el agente envíe algo o lea una factura, aparece.</p></div>
     </section>
   </section>
 
@@ -1586,7 +1619,7 @@ body{font-weight:300}
         </div>
         <p class="estado-frase estado-carlos">Ha mirado el buzon y ha leido lo que ha entrado</p>
         <div class="estado-meta">
-          <div><span>Última señal</span><b class="signal"><i></i>Hoy · miércoles 16, 10:25</b></div>
+          <div><span>Última señal</span><b class="signal"><i></i>Hoy · miércoles 16, 10:41</b></div>
           <div><span>Próximo paso</span><b>Cuando llegue otra factura</b></div>
         </div>
       </article>
@@ -1599,7 +1632,7 @@ body{font-weight:300}
         </div>
         <p class="estado-frase">Al dia: lo descargado se refresco hace menos de 8 dias</p>
         <div class="estado-meta">
-          <div><span>Última señal</span><b class="signal"><i></i>Hoy · miércoles 16, 10:25</b></div>
+          <div><span>Última señal</span><b class="signal"><i></i>Hoy · miércoles 16, 10:41</b></div>
           <div><span>Próximo paso</span><b>Refrescar la base</b></div>
         </div>
       </article>
@@ -1735,7 +1768,7 @@ body{font-weight:300}
   <button type="button" id="collapse" aria-label="Colapsar menú" aria-expanded="true" title="Colapsar menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/></svg><span class="nav-label" id="collapse-label">Colapsar</span></button>
 </nav>
 
-<script>window.ATC={"hoy": [2026, 12, 16], "tareas": {"1": ["Listado de costes de conductores", "Recordatorio mensual a autónomos", "Recordatorio mensual a sociedades", "Resumen de nóminas"], "25": ["Envío mensual del FLC", "Envío semestral del FLC", "Factura de alquiler", "Relacion mensual de vencimientos"]}, "festivos": {"2026-12-25": "Natividad del Señor", "2027-01-01": "Ano Nuevo", "2027-01-06": "Epifania del Senor", "2027-03-19": "San Xose (autonomico)", "2027-03-25": "Jueves Santo", "2027-03-26": "Viernes Santo", "2027-05-01": "Fiesta del Trabajo", "2027-05-17": "Día das Letras Galegas (autonomico)", "2027-10-12": "Fiesta Nacional de España", "2027-11-01": "Todos los Santos", "2027-12-06": "Día de la Constitución", "2027-12-08": "Inmaculada Concepción", "2027-12-25": "Natividad del Señor"}, "avisos": {"sabela": {"cliente": "EJEMPLO_ASESORIA_VIGO_SC", "tarea": "Factura de alquiler"}}, "dias": [{"dia": 1, "adelanta": false, "meses": []}, {"dia": 25, "adelanta": true, "meses": []}], "demo": true, "extra": {"2026-12-16": {"lab": "hoy", "desde": "Hoy", "tag": "Hoy", "cls": "st-violet", "items": []}}};</script><script>
+<script>window.ATC={"hoy": [2026, 12, 16], "tareas": {"1": ["Listado de costes de conductores", "Recordatorio mensual a autónomos", "Recordatorio mensual a sociedades", "Resumen de nóminas"], "25": ["Envío mensual del FLC", "Envío semestral del FLC", "Factura de alquiler", "Relacion mensual de vencimientos"]}, "festivos": {"2026-12-25": "Natividad del Señor", "2027-01-01": "Ano Nuevo", "2027-01-06": "Epifania del Senor", "2027-03-19": "San Xose (autonomico)", "2027-03-25": "Jueves Santo", "2027-03-26": "Viernes Santo", "2027-05-01": "Fiesta del Trabajo", "2027-05-17": "Día das Letras Galegas (autonomico)", "2027-10-12": "Fiesta Nacional de España", "2027-11-01": "Todos los Santos", "2027-12-06": "Día de la Constitución", "2027-12-08": "Inmaculada Concepción", "2027-12-25": "Natividad del Señor"}, "avisos": {"sabela": {"cliente": "EJEMPLO_ASESORIA_VIGO_SC", "tarea": "Factura de alquiler"}, "carlos": {"huella": "demo4", "fichero": "facturas_noviembre/suministros_8821.pdf", "numero": "8821", "total": "1452.33"}}, "dias": [{"dia": 1, "adelanta": false, "meses": []}, {"dia": 25, "adelanta": true, "meses": []}], "demo": true, "extra": {"2026-12-16": {"lab": "hoy", "desde": "Hoy", "tag": "Hoy", "cls": "st-violet", "items": []}}, "pendientes": [{"que": "documento", "frase": "falta un documento"}, {"que": "factura", "frase": "3 facturas por revisar"}]};</script><script>
 (function(){
   var titles={inicio:'Inicio',correo:'Correo',contabilidad:'Contabilidad',datos:'Datos',calendario:'Calendario',informes:'Informes',actividad:'Actividad',estado:'Estado'};
   var navBtns=Array.prototype.slice.call(document.querySelectorAll('.nav button'));
@@ -1860,30 +1893,55 @@ body{font-weight:300}
   /* Un solo conteo para los dos avisos de la oficina: el documento de
      Sabela y la factura de Carlos. Saludo, chat, estado y alerta de
      Inicio dicen siempre lo mismo, y baja al resolver cada aviso. */
+  // UNA SOLA CUENTA DE LO PENDIENTE, Y LA HACE EL SERVIDOR.
+  //
+  // La referencia la llevaba en dos interruptores de aqui dentro
+  // -`documentoResuelto` y `proveedorGuardado`-, que empiezan los dos
+  // en «sin resolver». Asi que el chat decia SIEMPRE «dos cosas
+  // pendientes» al cargar, mientras la portada decia lo que de verdad
+  // habia contado el servidor. La misma pantalla, dos cuentas, y
+  // ninguna forma de saber cual creer (demostracion, 16/12/2026).
+  //
+  // Ahora la lista viene en `window.ATC.pendientes`, con la frase ya
+  // escrita: el navegador no compone ninguna, porque los numeros estan
+  // en el libro y en las carpetas y aqui no hay ni lo uno ni lo otro.
+  // Los dos interruptores siguen, pero solo para lo que de verdad
+  // saben: que ACABAS de resolver uno sin recargar la pagina.
   function pendientes(){
+    var del=(window.ATC&&window.ATC.pendientes)||[];
     var lista=[];
-    if(!documentoResuelto){lista.push('documento');}
-    if(!proveedorGuardado){lista.push('factura');}
+    for(var i=0;i<del.length;i++){
+      var q=del[i].que;
+      if(q==='documento'&&documentoResuelto){continue;}
+      if(q==='factura'&&proveedorGuardado){continue;}
+      lista.push(del[i]);
+    }
     return lista;
+  }
+  function soloLasClases(){
+    return pendientes().map(function(p){return p.que;});
+  }
+  function enumerar(lista){
+    var f=lista.map(function(p){return p.frase;});
+    if(f.length<2){return f[0]||'';}
+    return f.slice(0,-1).join(', ')+' y '+f[f.length-1];
+  }
+  function cuantas(n){
+    return n===1?'una cosa pendiente':(n===2?'dos cosas pendientes':n+' cosas pendientes');
   }
   function frasePendientes(){
     var lista=pendientes();
-    if(lista.length===2){return 'dos cosas pendientes: un correo espera un documento y hay una factura por revisar';}
-    if(lista[0]==='documento'){return 'una cosa pendiente: un correo espera un documento';}
-    if(lista[0]==='factura'){return 'una cosa pendiente: hay una factura por revisar';}
-    return 'nada pendiente';
+    if(!lista.length){return 'nada pendiente';}
+    return cuantas(lista.length)+': '+enumerar(lista);
   }
   function actualizarPendientes(){
     var lista=pendientes();
+    var clases=soloLasClases();
     var inicio=document.getElementById('inicio-pendiente');
     if(inicio){
-      inicio.innerHTML=lista.length===2
-        ? 'Hoy hay <strong>dos cosas pendientes</strong>: falta un documento y hay una factura por revisar.'
-        : lista[0]==='documento'
-          ? 'Hoy solo hay <strong>una cosa pendiente</strong>: falta un documento para un correo.'
-          : lista[0]==='factura'
-            ? 'Hoy solo hay <strong>una cosa pendiente</strong>: hay una factura por revisar.'
-            : 'Hoy no hay <strong>nada pendiente</strong>.';
+      inicio.innerHTML=lista.length
+        ? 'Hoy hay <strong>'+cuantas(lista.length)+'</strong>: '+enumerar(lista)+'.'
+        : 'Hoy no hay <strong>nada pendiente</strong>.';
     }
     document.querySelectorAll('.chat-hola-text').forEach(function(el){
       var cierre=el.id==='chat-hola'?'Todo lo demás va solo.':'Pregúntame lo que quieras.';
@@ -1893,33 +1951,29 @@ body{font-weight:300}
     });
     var estado=document.getElementById('estado-pendiente');
     if(estado){
-      estado.innerHTML=lista.length===2
-        ? 'Todo funciona. Hay <strong>dos cosas pendientes</strong>.'
-        : lista.length===1
-          ? 'Todo funciona. Solo hay <strong>una cosa pendiente</strong>.'
-          : 'Todo funciona y no hay <strong>nada pendiente</strong>.';
+      estado.innerHTML=lista.length
+        ? 'Todo funciona. Hay <strong>'+cuantas(lista.length)+'</strong>.'
+        : 'Todo funciona y no hay <strong>nada pendiente</strong>.';
     }
     var banner=document.getElementById('estado-banner-texto');
     if(banner){
-      banner.innerHTML='<strong>Todo en orden.</strong> Los cuatro agentes están despiertos y '
-        +(lista.length===2
-          ? 'hay dos avisos: falta un documento para un correo y una factura está apartada para revisar.'
-          : lista[0]==='documento'
-            ? 'el único aviso es el documento que falta para un correo pendiente.'
-            : lista[0]==='factura'
-              ? 'el único aviso es la factura apartada para revisar el proveedor.'
-              : 'no queda ningún aviso por resolver.');
+      banner.innerHTML='<strong>Todo en orden.</strong> Los agentes están despiertos y '
+        +(lista.length
+          ? (lista.length===1?'el único aviso es que ':'hay '+lista.length+' avisos: ')+enumerar(lista)+'.'
+          : 'no queda ningún aviso por resolver.');
     }
     var alerta=document.getElementById('inicio-alert');
     var alertaTexto=document.getElementById('inicio-alert-texto');
     if(alerta&&alertaTexto){
       alerta.style.display=lista.length?'':'none';
-      alertaTexto.innerHTML='<strong>Qué hay que hacer:</strong> '
-        +(lista.length===2
-          ? 'sube el documento a la carpeta del cliente y toca «Ya está subido» en el aviso de Sabela; y revisa la factura apartada de Carlos para identificar el proveedor.'
-          : lista[0]==='documento'
-            ? 'sube el documento a la carpeta del cliente y toca «Ya está subido» en el aviso de Sabela: ella lo comprueba y envía el correo pendiente.'
-            : 'revisa la factura apartada de Carlos e identifica el proveedor para que quede lista para A3.');
+      var que=[];
+      if(clases.indexOf('documento')>=0){
+        que.push('sube el documento a la carpeta del cliente y toca «Ya está subido» en el aviso de Sabela');
+      }
+      if(clases.indexOf('factura')>=0){
+        que.push('revisa en Contabilidad lo que le falta a la factura apartada');
+      }
+      alertaTexto.innerHTML='<strong>Qué hay que hacer:</strong> '+que.join('; y ')+'.';
     }
   }
   // LA REFERENCIA CONTESTABA SOLA, Y CON CIFRAS INVENTADAS: un
