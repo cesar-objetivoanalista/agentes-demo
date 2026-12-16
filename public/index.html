@@ -1342,7 +1342,7 @@ body{font-weight:300}
   <section class="view" id="view-contabilidad" aria-label="Contabilidad" hidden>
     <div class="hello">
       <h1>Contabilidad</h1>
-      <p id="conta-sub">Hoy se han leído <strong>2 facturas</strong>. Una está apartada para revisar.</p>
+      <p id="conta-sub">El agente de Carlos no ha dejado parte todavía. Aquí aparecerá lo que vaya leyendo.</p>
     </div>
 
     <div class="stats three" aria-label="Resumen de contabilidad">
@@ -1365,40 +1365,7 @@ body{font-weight:300}
         <h2>Últimas facturas</h2>
         <span class="card-range">Carlos</span>
       </div>
-      <div class="rows">
-        <div class="row row-pending" id="factura-apartada">
-          <div class="row-main">
-            <span class="when"><b>15</b><span>dic · hoy</span></span>
-            <div class="what">
-              <div class="name">Factura sin número</div>
-              <p id="factura-apartada-desc">Proveedor pendiente de identificar.</p>
-            </div>
-            <span class="amount"><span class="sin-dato" title="Sin leer">—</span></span>
-            <span class="status st-amber" id="factura-apartada-status">Apartada</span>
-          </div>
-          <form class="provider-form" id="provider-form" novalidate>
-            <label for="provider-input">Proveedor</label>
-            <div class="provider-controls">
-              <input id="provider-input" name="proveedor" type="text" placeholder="Nombre del proveedor" autocomplete="organization" autocapitalize="words">
-              <button class="provider-save" type="submit">Guardar</button>
-            </div>
-            <p class="provider-error" id="provider-error" role="alert" hidden>Escribe el nombre del proveedor para guardarlo.</p>
-          </form>
-          <div class="provider-done" id="provider-done" aria-live="polite" hidden>
-            <p class="provider-confirm">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/></svg>
-              Guardado. Ya está lista para A3.
-            </p>
-            <div class="json-block">
-              <div class="json-head">
-                <span>Registro actualizado</span>
-                <button class="provider-edit" id="provider-edit" type="button">Editar proveedor</button>
-              </div>
-              <pre id="provider-json" aria-label="Registro de la factura en JSON"></pre>
-            </div>
-          </div>
-        </div>
-      </div>
+      <div class="rows" id="lista-apartadas"><p class="tl-empty">Ninguna factura apartada. Las que el agente leyó están abajo, en la hoja.</p></div>
     </section>
 
     <section class="card" aria-label="La hoja de Carlos">
@@ -1581,7 +1548,7 @@ body{font-weight:300}
         <button class="filter-chip" type="button" data-filter="facturas" aria-pressed="false">Facturas</button>
         <button class="filter-chip" type="button" data-filter="datos" aria-pressed="false">Datos</button>
       </div>
-      <div class="timeline" id="timeline"><p class="tl-group" data-group>Hoy · miércoles 16</p><div class="tl-row" data-kind="correo"><span class="tl-icon mint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><div class="what"><div class="name">Se preparó un borrador</div><p>Factura de alquiler, de Ejemplo Panaderia Mino SL.</p></div><span class="tl-time">10:02</span></div><div class="tl-row" data-kind="correo"><span class="tl-icon amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><div class="what"><div class="name">Uno no salió</div><p>faltan adjuntos: EJEMPLO_ASESORIA_VIGO_SC/alquileres/ (vacia)</p></div><span class="tl-time">10:02</span></div><div class="tl-row" data-kind="correo"><span class="tl-icon mint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><div class="what"><div class="name">Se prepararon 3 borradores</div><p>Recordatorio mensual a sociedades.</p></div><span class="tl-time">10:02</span></div><p hidden class="tl-empty" id="tl-empty">Nada todavía por aquí. En cuanto el agente envíe algo o lea una factura, aparece.</p></div>
+      <div class="timeline" id="timeline"><p class="tl-group" data-group>Hoy · miércoles 16</p><div class="tl-row" data-kind="correo"><span class="tl-icon mint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><div class="what"><div class="name">Se preparó un borrador</div><p>Factura de alquiler, de Ejemplo Panaderia Mino SL.</p></div><span class="tl-time">10:22</span></div><div class="tl-row" data-kind="correo"><span class="tl-icon amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><div class="what"><div class="name">Uno no salió</div><p>faltan adjuntos: EJEMPLO_ASESORIA_VIGO_SC/alquileres/ (vacia)</p></div><span class="tl-time">10:22</span></div><div class="tl-row" data-kind="correo"><span class="tl-icon mint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><div class="what"><div class="name">Se prepararon 3 borradores</div><p>Recordatorio mensual a sociedades.</p></div><span class="tl-time">10:22</span></div><p hidden class="tl-empty" id="tl-empty">Nada todavía por aquí. En cuanto el agente envíe algo o lea una factura, aparece.</p></div>
     </section>
   </section>
 
@@ -1619,7 +1586,7 @@ body{font-weight:300}
         </div>
         <p class="estado-frase estado-carlos">Ha mirado el buzon y ha leido lo que ha entrado</p>
         <div class="estado-meta">
-          <div><span>Última señal</span><b class="signal"><i></i>Hoy · miércoles 16, 10:02</b></div>
+          <div><span>Última señal</span><b class="signal"><i></i>Hoy · miércoles 16, 10:22</b></div>
           <div><span>Próximo paso</span><b>Cuando llegue otra factura</b></div>
         </div>
       </article>
@@ -1632,7 +1599,7 @@ body{font-weight:300}
         </div>
         <p class="estado-frase">Al dia: lo descargado se refresco hace menos de 8 dias</p>
         <div class="estado-meta">
-          <div><span>Última señal</span><b class="signal"><i></i>Hoy · miércoles 16, 10:02</b></div>
+          <div><span>Última señal</span><b class="signal"><i></i>Hoy · miércoles 16, 10:22</b></div>
           <div><span>Próximo paso</span><b>Refrescar la base</b></div>
         </div>
       </article>
