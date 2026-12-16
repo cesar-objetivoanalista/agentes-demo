@@ -318,6 +318,55 @@ body{
   box-shadow:0 14px 28px -14px rgba(124,58,237,.85),inset 0 1px 0 rgba(255,255,255,.35);
 }
 .provider-save:hover{border-color:rgba(255,255,255,.5)}
+
+/* La hoja de Carlos: tabla tipo Excel con los cuatro campos editables.
+   Lo pidio demostracion el 16/12/2026. Las cuatro celdas son `input` de
+   verdad y no `contenteditable`: un input lo lee un lector de pantalla
+   como un campo, se tabula entre ellos y en el movil saca el teclado que
+   toca. Un div editable no hace ninguna de las tres. */
+.hoja{margin-top:4px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.hoja-tabla{width:100%;border-collapse:separate;border-spacing:0;min-width:660px;font-size:.95rem}
+.hoja-tabla th,.hoja-tabla td{padding:8px 10px;text-align:left;vertical-align:middle}
+.hoja-tabla thead th{
+  font-weight:400;color:var(--muted);font-size:.85rem;letter-spacing:.02em;
+  text-transform:uppercase;border-bottom:1px solid var(--line);white-space:nowrap;
+}
+.hoja-tabla tbody tr{border-radius:14px}
+.hoja-tabla tbody tr+tr td,.hoja-tabla tbody tr+tr th{border-top:1px solid rgba(255,255,255,.07)}
+.hoja-fichero{font-weight:400;max-width:180px}
+.hoja-fichero span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hoja-fichero small{display:block;color:var(--muted);font-size:.8rem}
+.celda{
+  width:100%;min-width:90px;min-height:40px;padding:0 10px;border-radius:10px;
+  font:inherit;font-size:.95rem;color:var(--ink);
+  background:rgba(11,10,20,.42);border:1px solid rgba(255,255,255,.10);
+}
+.celda:focus{outline:3px solid rgba(167,139,250,.55);outline-offset:1px;border-color:var(--accent-light)}
+.celda::placeholder{color:rgba(176,174,196,.6)}
+/* Vacio no es cero: una celda sin dato se ve hueca a proposito, para que
+   la fila que hay que tocar se encuentre recorriendo la columna. */
+.celda.vacia{border-color:rgba(217,142,4,.45);background:var(--amber-soft)}
+/* Lo escrito a mano se ve. Es la regla de proveedor.py en pantalla: un
+   dato tecleado que se disfraza de dato leido es peor que no tenerlo. */
+.celda.a-mano{border-color:rgba(167,139,250,.5)}
+.hoja-mano{color:var(--accent-light);font-size:.75rem;margin-left:2px}
+.hoja-num{text-align:right}
+.hoja-num .celda{text-align:right}
+.hoja-guardar{
+  min-height:40px;padding:0 16px;border-radius:12px;cursor:pointer;font:inherit;
+  font-size:.9rem;color:#fff;border:1px solid rgba(255,255,255,.26);
+  background:linear-gradient(145deg,#a78bfa,var(--accent) 58%,#5b21b6);
+  white-space:nowrap;
+}
+.hoja-guardar[disabled]{opacity:.35;cursor:default;background:var(--grey-soft);color:var(--muted)}
+.hoja-dice{color:var(--muted);font-size:.85rem;padding:0 10px 10px}
+.hoja-dice.mal{color:var(--red)}
+.hoja-dice.bien{color:var(--green)}
+.hoja-vacia{color:var(--muted);padding:14px 2px}
+@media (max-width:760px){
+  .hoja-tabla{min-width:600px}
+  .hoja-fichero{max-width:130px}
+}
 .provider-save:focus-visible,.provider-edit:focus-visible{outline:3px solid var(--accent-light);outline-offset:2px}
 .provider-error{margin-top:10px;color:var(--red);font-size:.92rem;font-weight:400}
 .provider-done{margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.09)}
@@ -1137,7 +1186,7 @@ body{font-weight:300}
 <div class="ambient" aria-hidden="true"><i></i></div>
 <main class="wrap">
   <header class="top">
-    <span class="date">Martes, 15 de diciembre</span>
+    <span class="date">Miercoles, 16 de diciembre</span>
     <div class="top-right">
       <span class="pill-ensayo">DATOS DE ENSAYO</span>
     </div>
@@ -1374,25 +1423,15 @@ body{font-weight:300}
             </div>
           </div>
         </div>
-        <div class="row">
-          <span class="when"><b>15</b><span>dic · hoy</span></span>
-          <div class="what">
-            <div class="name">Factura 2026/183</div>
-            <p>Leída y guardada.</p>
-          </div>
-          <span class="amount">386,20&nbsp;€</span>
-          <span class="status st-mint">Leída</span>
-        </div>
-        <div class="row">
-          <span class="when"><b>14</b><span>dic · lun</span></span>
-          <div class="what">
-            <div class="name">Factura 2026/182</div>
-            <p>Leída y guardada.</p>
-          </div>
-          <span class="amount">92,75&nbsp;€</span>
-          <span class="status st-mint">Leída</span>
-        </div>
       </div>
+    </section>
+
+    <section class="card" aria-label="La hoja de Carlos">
+      <div class="card-top">
+        <h2>La hoja</h2>
+        <span class="card-range">Los cuatro campos se escriben aquí</span>
+      </div>
+      <div id="hoja-facturas"><div class="hoja"><table class="hoja-tabla"><thead><tr><th>Fichero</th><th>Fecha</th><th>Número</th><th>Proveedor</th><th>Total</th><th>Estado</th><th>Guardar</th></tr></thead><tbody><tr data-huella="demo4"><th scope="row" class="hoja-fichero"><span title="facturas_noviembre/suministros_8821.pdf">suministros_8821.pdf</span><small>2026-12-16</small></th><td><input class="celda" name="fecha" type="text" value="2026-11-28" placeholder="aaaa-mm-dd" aria-label="fecha de la factura"></td><td><input class="celda" name="numero" type="text" value="8821" placeholder="sin número" aria-label="número de factura"></td><td><input class="celda vacia" name="proveedor" type="text" value="" placeholder="sin identificar" aria-label="proveedor"></td><td class="hoja-num"><input class="celda" name="total" type="text" value="1452.33" placeholder="sin total" aria-label="total de la factura"></td><td><span class="status st-amber" title="falta proveedor">Apartada</span></td><td><button class="hoja-guardar" type="button" disabled>Guardar</button></td></tr><tr class="hoja-fila-dice" hidden><td colspan="7"><p class="hoja-dice" role="status"></p></td></tr><tr data-huella="demo2"><th scope="row" class="hoja-fichero"><span title="albaran_1193.pdf">albaran_1193.pdf</span><small>2026-12-16</small></th><td><input class="celda" name="fecha" type="text" value="2026-12-04" placeholder="aaaa-mm-dd" aria-label="fecha de la factura"></td><td><input class="celda" name="numero" type="text" value="A-1193" placeholder="sin número" aria-label="número de factura"></td><td><input class="celda vacia" name="proveedor" type="text" value="" placeholder="sin identificar" aria-label="proveedor"></td><td class="hoja-num"><input class="celda vacia" name="total" type="text" value="" placeholder="sin total" aria-label="total de la factura"></td><td><span class="status st-amber" title="falta proveedor, total">Apartada</span></td><td><button class="hoja-guardar" type="button" disabled>Guardar</button></td></tr><tr class="hoja-fila-dice" hidden><td colspan="7"><p class="hoja-dice" role="status"></p></td></tr><tr data-huella="demo1"><th scope="row" class="hoja-fichero"><span title="factura_2026_0417.pdf">factura_2026_0417.pdf</span><small>2026-12-16</small></th><td><input class="celda" name="fecha" type="text" value="2026-12-10" placeholder="aaaa-mm-dd" aria-label="fecha de la factura"></td><td><input class="celda" name="numero" type="text" value="2026/0417" placeholder="sin número" aria-label="número de factura"></td><td><input class="celda vacia" name="proveedor" type="text" value="" placeholder="sin identificar" aria-label="proveedor"></td><td class="hoja-num"><input class="celda" name="total" type="text" value="300.08" placeholder="sin total" aria-label="total de la factura"></td><td><span class="status st-amber" title="falta proveedor">Apartada</span></td><td><button class="hoja-guardar" type="button" disabled>Guardar</button></td></tr><tr class="hoja-fila-dice" hidden><td colspan="7"><p class="hoja-dice" role="status"></p></td></tr></tbody></table></div></div>
     </section>
 
     <section class="alert" id="conta-alert" aria-label="Qué hay que hacer">
@@ -1802,7 +1841,7 @@ body{font-weight:300}
   <button type="button" id="collapse" aria-label="Colapsar menú" aria-expanded="true" title="Colapsar menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/></svg><span class="nav-label" id="collapse-label">Colapsar</span></button>
 </nav>
 
-<script>window.ATC={"hoy": [2026, 12, 15], "tareas": {"1": ["Recordatorio mensual a autónomos", "Recordatorio mensual a sociedades"], "5": ["Factura de alquiler"], "10": ["Listado de costes de conductores", "Resumen de nóminas"], "20": ["Envío mensual del FLC"], "25": ["Envío semestral del FLC"], "0": ["Relacion mensual de vencimientos"]}, "festivos": {"2026-12-25": "Natividad del Señor", "2027-01-01": "Ano Nuevo", "2027-01-06": "Epifania del Senor", "2027-03-19": "San Xose (autonomico)", "2027-03-25": "Jueves Santo", "2027-03-26": "Viernes Santo", "2027-05-01": "Fiesta del Trabajo", "2027-05-17": "Día das Letras Galegas (autonomico)", "2027-10-12": "Fiesta Nacional de España", "2027-11-01": "Todos los Santos", "2027-12-06": "Día de la Constitución", "2027-12-08": "Inmaculada Concepción", "2027-12-25": "Natividad del Señor"}, "avisos": {"sabela": {"cliente": "EJEMPLO_ASESORIA_VIGO_SC", "tarea": "Factura de alquiler"}}, "dias": [{"dia": 0, "adelanta": true, "meses": []}, {"dia": 1, "adelanta": false, "meses": []}, {"dia": 5, "adelanta": true, "meses": []}, {"dia": 10, "adelanta": false, "meses": []}, {"dia": 20, "adelanta": true, "meses": []}, {"dia": 25, "adelanta": true, "meses": []}]};</script><script>
+<script>window.ATC={"hoy": [2026, 12, 16], "tareas": {"1": ["Recordatorio mensual a autónomos", "Recordatorio mensual a sociedades"], "5": ["Factura de alquiler"], "10": ["Listado de costes de conductores", "Resumen de nóminas"], "20": ["Envío mensual del FLC"], "25": ["Envío semestral del FLC"], "0": ["Relacion mensual de vencimientos"]}, "festivos": {"2026-12-25": "Natividad del Señor", "2027-01-01": "Ano Nuevo", "2027-01-06": "Epifania del Senor", "2027-03-19": "San Xose (autonomico)", "2027-03-25": "Jueves Santo", "2027-03-26": "Viernes Santo", "2027-05-01": "Fiesta del Trabajo", "2027-05-17": "Día das Letras Galegas (autonomico)", "2027-10-12": "Fiesta Nacional de España", "2027-11-01": "Todos los Santos", "2027-12-06": "Día de la Constitución", "2027-12-08": "Inmaculada Concepción", "2027-12-25": "Natividad del Señor"}, "avisos": {"sabela": {"cliente": "EJEMPLO_ASESORIA_VIGO_SC", "tarea": "Factura de alquiler"}}, "dias": [{"dia": 0, "adelanta": true, "meses": []}, {"dia": 1, "adelanta": false, "meses": []}, {"dia": 5, "adelanta": true, "meses": []}, {"dia": 10, "adelanta": false, "meses": []}, {"dia": 20, "adelanta": true, "meses": []}, {"dia": 25, "adelanta": true, "meses": []}], "demo": true};</script><script>
 (function(){
   var titles={inicio:'Inicio',correo:'Correo',contabilidad:'Contabilidad',datos:'Datos',calendario:'Calendario',informes:'Informes',actividad:'Actividad',estado:'Estado'};
   var navBtns=Array.prototype.slice.call(document.querySelectorAll('.nav button'));
@@ -2820,6 +2859,100 @@ body{font-weight:300}
     },{passive:true});
     window.addEventListener('resize',pintarPos);
     pintarPos();
+  })();
+
+  // --- La hoja de Carlos: guardar una fila ---------------------------
+  //
+  // Una fila se guarda entera, con los cuatro campos. Lo que se pinta
+  // despues es lo que VOLVIO del servidor, no lo que se tecleo: el
+  // importe se normaliza al guardarlo -se teclee con coma o con punto,
+  // se guarda como lo deja el lector- y si la pantalla se quedara con lo
+  // tecleado, la celda y el registro dirian cosas distintas sin que
+  // nadie lo note. Aqui no va ningun importe de ejemplo a proposito: el
+  // de la referencia lo caza `test_una_factura_sin_importe_deja_el_hueco`.
+  (function(){
+    var hoja=document.getElementById('hoja-facturas');
+    if(!hoja){return;}
+    function filaDe(el){
+      while(el&&el.tagName!=='TR'){el=el.parentNode;}
+      return el;
+    }
+    function dice(fila,texto,como){
+      var linea=fila.nextElementSibling;
+      if(!linea||!linea.classList||!linea.classList.contains('hoja-fila-dice')){return;}
+      var p=linea.querySelector('.hoja-dice');
+      linea.hidden=!texto;
+      if(p){p.textContent=texto||'';p.className='hoja-dice'+(como?' '+como:'');}
+    }
+    hoja.addEventListener('input',function(e){
+      var celda=e.target;
+      if(!celda.classList||!celda.classList.contains('celda')){return;}
+      var fila=filaDe(celda);
+      if(!fila){return;}
+      var boton=fila.querySelector('.hoja-guardar');
+      if(boton){boton.disabled=false;}
+    });
+    hoja.addEventListener('keydown',function(e){
+      if(e.key!=='Enter'){return;}
+      var celda=e.target;
+      if(!celda.classList||!celda.classList.contains('celda')){return;}
+      e.preventDefault();
+      var fila=filaDe(celda);
+      if(!fila){return;}
+      var boton=fila.querySelector('.hoja-guardar');
+      if(boton&&!boton.disabled){guardarFila(fila,boton);}
+    });
+    hoja.addEventListener('click',function(e){
+      var boton=e.target;
+      if(!boton.classList||!boton.classList.contains('hoja-guardar')){return;}
+      var fila=filaDe(boton);
+      if(fila){guardarFila(fila,boton);}
+    });
+    function guardarFila(fila,boton){
+      var celdas=fila.querySelectorAll('.celda');
+      var campos={},i;
+      for(i=0;i<celdas.length;i++){campos[celdas[i].name]=celdas[i].value.trim();}
+      // En la copia publicada no hay nada detras: ni registro, ni
+      // carpetas. Se dice, en vez de ensenar un error de red que parece
+      // que esto esta roto cuando lo que pasa es que es una foto.
+      if((window.ATC||{}).demo){
+        dice(fila,'Esto es una demostración: lo que escribas aquí no se '
+                 +'guarda. La hoja escribe en el panel instalado en la '
+                 +'asesoría.','');
+        return;
+      }
+      boton.disabled=true;boton.textContent='Guardando…';
+      dice(fila,'','');
+      fetch('/api/campos',{method:'POST',
+        headers:{'content-type':'application/json'},
+        body:JSON.stringify({huella:fila.getAttribute('data-huella'),
+                             campos:campos})})
+        .then(function(r){ if(!r.ok){throw new Error(r.status);} return r.json(); })
+        .then(function(d){
+          boton.textContent='Guardar';
+          if(!d||!d.ok){
+            boton.disabled=false;
+            dice(fila,(d&&d.texto)||'No se ha podido guardar.','mal');
+            return;
+          }
+          var cambiados=((d.guardado||{}).cambiados)||{};
+          for(var j=0;j<celdas.length;j++){
+            var c=celdas[j];
+            if(Object.prototype.hasOwnProperty.call(cambiados,c.name)){
+              c.value=cambiados[c.name];
+              c.classList.add('a-mano');
+              c.classList.remove('vacia');
+            }
+          }
+          dice(fila,d.texto||'Guardado.','bien');
+        })
+        .catch(function(){
+          boton.textContent='Guardar';
+          boton.disabled=false;
+          dice(fila,'No he podido hablar con el agente. '
+                    +'¿Sigue abierta la ventana?','mal');
+        });
+    }
   })();
 
 })();
