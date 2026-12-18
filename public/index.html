@@ -768,6 +768,9 @@ body{
 .signal.grey i{background:var(--muted)}
 
 .breakdown{margin-top:6px}
+.sin-dato{color:var(--muted);font-weight:400}
+.ahorro-nota{margin-top:16px;color:var(--muted);font-size:.88rem;line-height:1.45}
+.ahorro-nota code{font-size:.85em;background:var(--grey-soft);padding:2px 6px;border-radius:5px}
 .breakdown .row .amount{color:var(--mint)}
 @media (min-width:1024px){
   .view:not(#view-inicio) .chat-card{padding:0}
@@ -1186,7 +1189,7 @@ body{font-weight:300}
 <div class="ambient" aria-hidden="true"><i></i></div>
 <main class="wrap">
   <header class="top">
-    <span class="date">Miercoles, 16 de diciembre</span>
+    <span class="date">Viernes, 18 de diciembre</span>
     <div class="top-right">
       <span class="pill-ensayo">DATOS DE ENSAYO</span>
     </div>
@@ -1406,7 +1409,7 @@ body{font-weight:300}
         <h2>La hoja</h2>
         <span class="card-range">Los cuatro campos se escriben aquí</span>
       </div>
-      <div id="hoja-facturas"><div class="hoja"><table class="hoja-tabla"><thead><tr><th>Fichero</th><th>Fecha</th><th>Número</th><th>Proveedor</th><th>Total</th><th>Estado</th><th>Guardar</th></tr></thead><tbody><tr data-huella="demo4"><th scope="row" class="hoja-fichero"><span title="facturas_noviembre/suministros_8821.pdf">suministros_8821.pdf</span><small>2026-12-16</small></th><td><input class="celda" name="fecha" type="text" value="2026-11-28" placeholder="aaaa-mm-dd" aria-label="fecha de la factura"></td><td><input class="celda" name="numero" type="text" value="8821" placeholder="sin número" aria-label="número de factura"></td><td><input class="celda vacia" name="proveedor" type="text" value="" placeholder="sin identificar" aria-label="proveedor"></td><td class="hoja-num"><input class="celda" name="total" type="text" value="1452.33" placeholder="sin total" aria-label="total de la factura"></td><td><span class="status st-amber" title="falta proveedor">Apartada</span></td><td><button class="hoja-guardar" type="button" disabled>Guardar</button></td></tr><tr class="hoja-fila-dice" hidden><td colspan="7"><p class="hoja-dice" role="status"></p></td></tr><tr data-huella="demo2"><th scope="row" class="hoja-fichero"><span title="albaran_1193.pdf">albaran_1193.pdf</span><small>2026-12-16</small></th><td><input class="celda" name="fecha" type="text" value="2026-12-04" placeholder="aaaa-mm-dd" aria-label="fecha de la factura"></td><td><input class="celda" name="numero" type="text" value="A-1193" placeholder="sin número" aria-label="número de factura"></td><td><input class="celda vacia" name="proveedor" type="text" value="" placeholder="sin identificar" aria-label="proveedor"></td><td class="hoja-num"><input class="celda vacia" name="total" type="text" value="" placeholder="sin total" aria-label="total de la factura"></td><td><span class="status st-amber" title="falta proveedor, total">Apartada</span></td><td><button class="hoja-guardar" type="button" disabled>Guardar</button></td></tr><tr class="hoja-fila-dice" hidden><td colspan="7"><p class="hoja-dice" role="status"></p></td></tr><tr data-huella="demo1"><th scope="row" class="hoja-fichero"><span title="factura_2026_0417.pdf">factura_2026_0417.pdf</span><small>2026-12-16</small></th><td><input class="celda" name="fecha" type="text" value="2026-12-10" placeholder="aaaa-mm-dd" aria-label="fecha de la factura"></td><td><input class="celda" name="numero" type="text" value="2026/0417" placeholder="sin número" aria-label="número de factura"></td><td><input class="celda vacia" name="proveedor" type="text" value="" placeholder="sin identificar" aria-label="proveedor"></td><td class="hoja-num"><input class="celda" name="total" type="text" value="300.08" placeholder="sin total" aria-label="total de la factura"></td><td><span class="status st-amber" title="falta proveedor">Apartada</span></td><td><button class="hoja-guardar" type="button" disabled>Guardar</button></td></tr><tr class="hoja-fila-dice" hidden><td colspan="7"><p class="hoja-dice" role="status"></p></td></tr></tbody></table></div></div>
+      <div id="hoja-facturas"><div class="hoja"><table class="hoja-tabla"><thead><tr><th>Fichero</th><th>Fecha</th><th>Número</th><th>Proveedor</th><th>Total</th><th>Estado</th><th>Guardar</th></tr></thead><tbody><tr data-huella="demo4"><th scope="row" class="hoja-fichero"><span title="facturas_noviembre/suministros_8821.pdf">suministros_8821.pdf</span><small>2026-12-18</small></th><td><input class="celda" name="fecha" type="text" value="2026-11-28" placeholder="aaaa-mm-dd" aria-label="fecha de la factura"></td><td><input class="celda" name="numero" type="text" value="8821" placeholder="sin número" aria-label="número de factura"></td><td><input class="celda vacia" name="proveedor" type="text" value="" placeholder="sin identificar" aria-label="proveedor"></td><td class="hoja-num"><input class="celda" name="total" type="text" value="1452.33" placeholder="sin total" aria-label="total de la factura"></td><td><span class="status st-amber" title="falta proveedor">Apartada</span></td><td><button class="hoja-guardar" type="button" disabled>Guardar</button></td></tr><tr class="hoja-fila-dice" hidden><td colspan="7"><p class="hoja-dice" role="status"></p></td></tr><tr data-huella="demo2"><th scope="row" class="hoja-fichero"><span title="albaran_1193.pdf">albaran_1193.pdf</span><small>2026-12-18</small></th><td><input class="celda" name="fecha" type="text" value="2026-12-04" placeholder="aaaa-mm-dd" aria-label="fecha de la factura"></td><td><input class="celda" name="numero" type="text" value="A-1193" placeholder="sin número" aria-label="número de factura"></td><td><input class="celda vacia" name="proveedor" type="text" value="" placeholder="sin identificar" aria-label="proveedor"></td><td class="hoja-num"><input class="celda vacia" name="total" type="text" value="" placeholder="sin total" aria-label="total de la factura"></td><td><span class="status st-amber" title="falta proveedor, total">Apartada</span></td><td><button class="hoja-guardar" type="button" disabled>Guardar</button></td></tr><tr class="hoja-fila-dice" hidden><td colspan="7"><p class="hoja-dice" role="status"></p></td></tr><tr data-huella="demo1"><th scope="row" class="hoja-fichero"><span title="factura_2026_0417.pdf">factura_2026_0417.pdf</span><small>2026-12-18</small></th><td><input class="celda" name="fecha" type="text" value="2026-12-10" placeholder="aaaa-mm-dd" aria-label="fecha de la factura"></td><td><input class="celda" name="numero" type="text" value="2026/0417" placeholder="sin número" aria-label="número de factura"></td><td><input class="celda vacia" name="proveedor" type="text" value="" placeholder="sin identificar" aria-label="proveedor"></td><td class="hoja-num"><input class="celda" name="total" type="text" value="300.08" placeholder="sin total" aria-label="total de la factura"></td><td><span class="status st-amber" title="falta proveedor">Apartada</span></td><td><button class="hoja-guardar" type="button" disabled>Guardar</button></td></tr><tr class="hoja-fila-dice" hidden><td colspan="7"><p class="hoja-dice" role="status"></p></td></tr></tbody></table></div></div>
     </section>
 
     <section class="alert" id="conta-alert" aria-label="Qué hay que hacer">
@@ -1520,13 +1523,35 @@ body{font-weight:300}
       <div class="stat next"><div class="num">24 <small>dic</small></div><div class="lab">Próximo envío · jueves</div></div>
     </div>
 
+    <section class="card" id="ahorro" aria-label="Horas ahorradas">
+      <div class="card-top">
+        <h2>Horas ahorradas</h2>
+        <span class="card-range" id="ahorro-rango">Esta semana</span>
+      </div>
+      <div class="reports-main">
+        <span class="num" id="ahorro-num"><span class="sin-dato">—</span></span>
+        <span class="lab" id="ahorro-lab">horas esta semana</span>
+      </div>
+      <div class="rows breakdown" id="ahorro-desglose">
+        <div class="row">
+          <span class="when"><b><span class="sin-dato">—</span></b><span>min</span></span>
+          <div class="what">
+            <div class="name">Todavía no se puede calcular</div>
+            <p id="ahorro-por-que">Falta lo que tarda una persona en cada tanda. Lo dicen Sabela y Carlos; se apunta en config/tiempos.json.</p>
+          </div>
+          <span class="status st-amber">Falta un dato</span>
+        </div>
+      </div>
+      <p class="ahorro-nota" id="ahorro-nota">Se multiplica lo que salió del libro de envíos por los minutos que ATC apunte en <code>config/tiempos.json</code>. Mientras esté vacío, aquí no sale ninguna cifra.</p>
+    </section>
+
     <section class="card" aria-label="Envíos por día">
       <div class="card-top">
         <h2>Envíos por día</h2>
         <span class="card-range">Última semana</span>
       </div>
       <div class="reports-main"><span class="num week-total-num">0</span><span class="lab">envíos en 7 días</span></div>
-      <div class="chart" role="img" aria-label="Envíos por día: jue 0, vie 0, sáb 0, dom 0, lun 0, mar 0, hoy 0. Total de la semana: 0."><div class="day" aria-hidden="true"><span class="val">0</span><span class="track"><span class="dot"></span></span><span class="dow">jue</span></div><div class="day" aria-hidden="true"><span class="val">0</span><span class="track"><span class="dot"></span></span><span class="dow">vie</span></div><div class="day" aria-hidden="true"><span class="val">0</span><span class="track"><span class="dot"></span></span><span class="dow">sáb</span></div><div class="day" aria-hidden="true"><span class="val">0</span><span class="track"><span class="dot"></span></span><span class="dow">dom</span></div><div class="day" aria-hidden="true"><span class="val">0</span><span class="track"><span class="dot"></span></span><span class="dow">lun</span></div><div class="day" aria-hidden="true"><span class="val">0</span><span class="track"><span class="dot"></span></span><span class="dow">mar</span></div><div class="day today" aria-hidden="true"><span class="val today-val">0</span><span class="track"><span class="dot"></span></span><span class="dow">hoy</span></div></div>
+      <div class="chart" role="img" aria-label="Envíos por día: sáb 0, dom 0, lun 0, mar 0, mié 0, jue 0, hoy 0. Total de la semana: 0."><div class="day" aria-hidden="true"><span class="val">0</span><span class="track"><span class="dot"></span></span><span class="dow">sáb</span></div><div class="day" aria-hidden="true"><span class="val">0</span><span class="track"><span class="dot"></span></span><span class="dow">dom</span></div><div class="day" aria-hidden="true"><span class="val">0</span><span class="track"><span class="dot"></span></span><span class="dow">lun</span></div><div class="day" aria-hidden="true"><span class="val">0</span><span class="track"><span class="dot"></span></span><span class="dow">mar</span></div><div class="day" aria-hidden="true"><span class="val">0</span><span class="track"><span class="dot"></span></span><span class="dow">mié</span></div><div class="day" aria-hidden="true"><span class="val">0</span><span class="track"><span class="dot"></span></span><span class="dow">jue</span></div><div class="day today" aria-hidden="true"><span class="val today-val">0</span><span class="track"><span class="dot"></span></span><span class="dow">hoy</span></div></div>
       <div class="reports-foot">
         <span class="ring" role="img" aria-label="Facturas leídas: 2 de 3">
           <svg viewBox="0 0 64 64" aria-hidden="true"><circle class="ring-bg" cx="32" cy="32" r="26"/><circle class="ring-val" cx="32" cy="32" r="26"/></svg>
@@ -1581,7 +1606,7 @@ body{font-weight:300}
         <button class="filter-chip" type="button" data-filter="facturas" aria-pressed="false">Facturas</button>
         <button class="filter-chip" type="button" data-filter="datos" aria-pressed="false">Datos</button>
       </div>
-      <div class="timeline" id="timeline"><p class="tl-group" data-group>Hoy · miércoles 16</p><div class="tl-row" data-kind="correo"><span class="tl-icon mint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><div class="what"><div class="name">Se preparó un borrador</div><p>Factura de alquiler, de Ejemplo Panaderia Mino SL.</p></div><span class="tl-time">10:50</span></div><div class="tl-row" data-kind="correo"><span class="tl-icon amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><div class="what"><div class="name">Uno no salió</div><p>faltan adjuntos: EJEMPLO_ASESORIA_VIGO_SC/alquileres/ (vacia)</p></div><span class="tl-time">10:50</span></div><div class="tl-row" data-kind="correo"><span class="tl-icon mint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><div class="what"><div class="name">Se prepararon 3 borradores</div><p>Recordatorio mensual a sociedades.</p></div><span class="tl-time">10:50</span></div><p hidden class="tl-empty" id="tl-empty">Nada todavía por aquí. En cuanto el agente envíe algo o lea una factura, aparece.</p></div>
+      <div class="timeline" id="timeline"><p class="tl-group" data-group>Hoy · viernes 18</p><div class="tl-row" data-kind="correo"><span class="tl-icon mint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><div class="what"><div class="name">Se preparó un borrador</div><p>Factura de alquiler, de Ejemplo Panaderia Mino SL.</p></div><span class="tl-time">13:00</span></div><div class="tl-row" data-kind="correo"><span class="tl-icon amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><div class="what"><div class="name">Uno no salió</div><p>faltan adjuntos: EJEMPLO_ASESORIA_VIGO_SC/alquileres/ (vacia)</p></div><span class="tl-time">13:00</span></div><div class="tl-row" data-kind="correo"><span class="tl-icon mint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><div class="what"><div class="name">Se prepararon 3 borradores</div><p>Recordatorio mensual a sociedades.</p></div><span class="tl-time">13:00</span></div><p hidden class="tl-empty" id="tl-empty">Nada todavía por aquí. En cuanto el agente envíe algo o lea una factura, aparece.</p></div>
     </section>
   </section>
 
@@ -1619,7 +1644,7 @@ body{font-weight:300}
         </div>
         <p class="estado-frase estado-carlos">Ha mirado el buzon y ha leido lo que ha entrado</p>
         <div class="estado-meta">
-          <div><span>Última señal</span><b class="signal"><i></i>Hoy · miércoles 16, 10:50</b></div>
+          <div><span>Última señal</span><b class="signal"><i></i>Hoy · viernes 18, 13:00</b></div>
           <div><span>Próximo paso</span><b>Cuando llegue otra factura</b></div>
         </div>
       </article>
@@ -1632,7 +1657,7 @@ body{font-weight:300}
         </div>
         <p class="estado-frase">Al dia: lo descargado se refresco hace menos de 8 dias</p>
         <div class="estado-meta">
-          <div><span>Última señal</span><b class="signal"><i></i>Hoy · miércoles 16, 10:50</b></div>
+          <div><span>Última señal</span><b class="signal"><i></i>Hoy · viernes 18, 13:00</b></div>
           <div><span>Próximo paso</span><b>Refrescar la base</b></div>
         </div>
       </article>
@@ -1768,7 +1793,7 @@ body{font-weight:300}
   <button type="button" id="collapse" aria-label="Colapsar menú" aria-expanded="true" title="Colapsar menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/></svg><span class="nav-label" id="collapse-label">Colapsar</span></button>
 </nav>
 
-<script>window.ATC={"hoy": [2026, 12, 16], "tareas": {"1": ["Listado de costes de conductores", "Recordatorio mensual a autónomos", "Recordatorio mensual a sociedades", "Resumen de nóminas"], "25": ["Envío mensual del FLC", "Envío semestral del FLC", "Factura de alquiler", "Relacion mensual de vencimientos"]}, "festivos": {"2026-12-25": "Natividad del Señor", "2027-01-01": "Ano Nuevo", "2027-01-06": "Epifania del Senor", "2027-03-19": "San Xose (autonomico)", "2027-03-25": "Jueves Santo", "2027-03-26": "Viernes Santo", "2027-05-01": "Fiesta del Trabajo", "2027-05-17": "Día das Letras Galegas (autonomico)", "2027-10-12": "Fiesta Nacional de España", "2027-11-01": "Todos los Santos", "2027-12-06": "Día de la Constitución", "2027-12-08": "Inmaculada Concepción", "2027-12-25": "Natividad del Señor"}, "avisos": {"sabela": {"cliente": "EJEMPLO_ASESORIA_VIGO_SC", "tarea": "Factura de alquiler"}, "carlos": {"huella": "demo4", "fichero": "facturas_noviembre/suministros_8821.pdf", "numero": "8821", "fecha": "2026-11-28", "total": "1452.33"}}, "dias": [{"dia": 1, "adelanta": false, "meses": []}, {"dia": 25, "adelanta": true, "meses": []}], "demo": true, "extra": {"2026-12-16": {"lab": "hoy", "desde": "Hoy", "tag": "Hoy", "cls": "st-violet", "items": []}}, "pendientes": [{"que": "documento", "frase": "falta un documento"}, {"que": "factura", "frase": "3 facturas por revisar"}]};</script><script>
+<script>window.ATC={"hoy": [2026, 12, 18], "tareas": {"1": ["Listado de costes de conductores", "Recordatorio mensual a autónomos", "Recordatorio mensual a sociedades", "Resumen de nóminas"], "25": ["Envío mensual del FLC", "Envío semestral del FLC", "Factura de alquiler", "Relacion mensual de vencimientos"]}, "festivos": {"2026-12-25": "Natividad del Señor", "2027-01-01": "Ano Nuevo", "2027-01-06": "Epifania del Senor", "2027-03-19": "San Xose (autonomico)", "2027-03-25": "Jueves Santo", "2027-03-26": "Viernes Santo", "2027-05-01": "Fiesta del Trabajo", "2027-05-17": "Día das Letras Galegas (autonomico)", "2027-10-12": "Fiesta Nacional de España", "2027-11-01": "Todos los Santos", "2027-12-06": "Día de la Constitución", "2027-12-08": "Inmaculada Concepción", "2027-12-25": "Natividad del Señor"}, "avisos": {"sabela": {"cliente": "EJEMPLO_ASESORIA_VIGO_SC", "tarea": "Factura de alquiler"}, "carlos": {"huella": "demo4", "fichero": "facturas_noviembre/suministros_8821.pdf", "numero": "8821", "fecha": "2026-11-28", "total": "1452.33"}}, "dias": [{"dia": 1, "adelanta": false, "meses": []}, {"dia": 25, "adelanta": true, "meses": []}], "demo": true, "extra": {"2026-12-18": {"lab": "hoy", "desde": "Hoy", "tag": "Hoy", "cls": "st-violet", "items": []}}, "pendientes": [{"que": "documento", "frase": "falta un documento"}, {"que": "factura", "frase": "3 facturas por revisar"}]};</script><script>
 (function(){
   var titles={inicio:'Inicio',correo:'Correo',contabilidad:'Contabilidad',datos:'Datos',calendario:'Calendario',informes:'Informes',actividad:'Actividad',estado:'Estado'};
   var navBtns=Array.prototype.slice.call(document.querySelectorAll('.nav button'));
